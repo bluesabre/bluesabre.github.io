@@ -1,0 +1,6 @@
+{%- comment -%}
+Builds a seand.xyz link with Plausible UTM tags.
+Usage: {% include seand-url.html path="/projects/" spot="header" %}
+`spot` becomes utm_content, so Plausible shows which link was clicked.
+{%- endcomment -%}
+{{ site.seand }}{{ include.path | default: "/" }}?{{ site.seand_utm }}&utm_content={{ include.spot }}

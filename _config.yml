@@ -1,11 +1,48 @@
-title: Sean Davis
+title: Sean Davis (bluesabre)
 email: sean@bluesabre.org
-description: >-
-  FOSS, Linux, and Everything Xfce
+description: Open Source Linux Desktop Projects
 baseurl: ""
-url: ""
-twitter_username:
+url: "https://bluesabre.github.io"
+lang: en-US
+twitter:
+  card: summary
 github_username:  bluesabre
+
+# The Person in _includes/json-ld.html. `id` is the @id of the Person on the
+# seand.xyz author page, so search engines treat both as the same person (the
+# same id the Xubuntu site uses). jekyll-seo-tag also reads name and url.
+author:
+  name: Sean Davis
+  url: https://seand.xyz/authors/sean-davis/
+  id: https://seand.xyz/authors/sean-davis/#person
+  same_as:
+    - https://github.com/bluesabre
+    - https://gitlab.xfce.org/bluesabre
+    - https://floss.social/@bluesabre
+    - https://bsky.app/profile/bluesabre.org
+    - https://www.linkedin.com/in/sean-davis-738b0429
+
+# Header and footer links. Everything points at seand.xyz, which this page's
+# look is ported from (Hugoplate theme, hand-converted in assets/css/style.scss).
+seand: https://seand.xyz
+# Added to every seand.xyz link (via _includes/seand-url.html) so Plausible
+# there can attribute visits; each link also sets utm_content to its spot.
+seand_utm: utm_source=bluesabre.github.io&utm_medium=referral
+nav:
+  - { name: Blog, url: /blog/ }
+  - { name: Projects, url: /projects/ }
+  - { name: About Me, url: /authors/sean-davis/ }
+  - { name: Donate, url: /donate/ }
+nav_more:
+  - { name: Contact, url: /contact/ }
+  - { name: Resources, url: /resources/ }
+  - { name: Sponsors, url: /sponsors/ }
+footer_nav:
+  - { name: Blog, url: /blog/ }
+  - { name: Projects, url: /projects/ }
+  - { name: Donate, url: /donate/ }
+  - { name: Sponsors, url: /sponsors/ }
+  - { name: Privacy Policy, url: /privacy/ }
 
 # _redirects/ holds one front-matter-only page per old path; Jekyll skips
 # underscore folders unless they're listed here.
@@ -13,7 +50,7 @@ include: ['_redirects']
 
 # Build settings
 markdown: kramdown
-theme: jekyll-theme-cayman
 plugins:
   - jekyll-feed
   - jekyll-redirect-from
+  - jekyll-seo-tag

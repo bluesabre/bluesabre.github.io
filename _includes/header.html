@@ -1,0 +1,32 @@
+<header class="header">
+  <nav class="navbar container" aria-label="Main">
+    <a class="navbar-brand" href="{% include seand-url.html spot="header-logo" %}">
+      <img class="logo-light" src="{{ '/assets/img/logo.png' | relative_url }}" alt="Sean Davis" width="160" height="38">
+      <img class="logo-dark" src="{{ '/assets/img/logo-darkmode.png' | relative_url }}" alt="Sean Davis" width="160" height="38">
+    </a>
+
+    <input id="nav-toggle" type="checkbox" class="nav-toggle-input">
+    <label for="nav-toggle" class="nav-toggle">
+      <span class="sr-only">Toggle menu</span>
+      <svg id="show-button" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"/></svg>
+      <svg id="hide-button" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><polygon points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2" transform="rotate(45 10 10)"/></svg>
+    </label>
+
+    <ul id="nav-menu" class="navbar-nav">
+      {%- for item in site.nav %}
+      <li class="nav-item"><a class="nav-link" href="{% include seand-url.html path=item.url spot="header" %}">{{ item.name }}</a></li>
+      {%- endfor %}
+      <li class="nav-item nav-dropdown">
+        <button type="button" class="nav-link" aria-haspopup="true">
+          More
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+        </button>
+        <ul class="nav-dropdown-list">
+          {%- for item in site.nav_more %}
+          <li class="nav-dropdown-item"><a class="nav-dropdown-link" href="{% include seand-url.html path=item.url spot="header" %}">{{ item.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>

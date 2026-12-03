@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{%- comment -%}
+index.md holds the intro, then a <!-- projects --> marker, then the project
+cards; the intro goes in the author section and the rest below it.
+{%- endcomment -%}
+{%- assign parts = content | split: "<!-- projects -->" %}
+
+<section class="section-sm author">
+  <div class="container narrow">
+    <picture>
+      <source srcset="{{ '/assets/img/headshot-400.webp' | relative_url }}" type="image/webp">
+      <img class="author-photo" src="{{ '/assets/img/headshot-400.png' | relative_url }}" alt="Sean Davis" width="200" height="200">
+    </picture>
+    <h1 class="h3 author-name">{{ page.heading | default: page.title }}</h1>
+    <div class="content">
+      {{ parts[0] }}
+    </div>
+    <p class="author-actions">
+      <a class="btn btn-primary" href="{% include seand-url.html path="/authors/sean-davis/" spot="intro-button" %}">{% include icons/globe.svg %} seand.xyz</a>
+      <a class="btn btn-outline-primary" href="https://github.com/bluesabre">{% include icons/github.svg %} GitHub</a>
+      <a class="btn btn-outline-primary" href="https://gitlab.xfce.org/bluesabre">{% include icons/gitlab.svg %} Xfce GitLab</a>
+    </p>
+  </div>
+</section>
+
+<section class="section-sm projects">
+  <div class="container narrow content">
+    {{ parts[1] }}
+  </div>
+</section>

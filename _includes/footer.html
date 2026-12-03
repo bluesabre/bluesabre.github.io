@@ -1,0 +1,26 @@
+<footer class="site-footer">
+  <div class="container footer-main">
+    <a class="navbar-brand" href="{% include seand-url.html spot="footer-logo" %}">
+      <img class="logo-light" src="{{ '/assets/img/logo.png' | relative_url }}" alt="Sean Davis" width="160" height="38" loading="lazy">
+      <img class="logo-dark" src="{{ '/assets/img/logo-darkmode.png' | relative_url }}" alt="Sean Davis" width="160" height="38" loading="lazy">
+    </a>
+    <ul class="footer-nav">
+      {%- for item in site.footer_nav %}
+      <li><a href="{% include seand-url.html path=item.url spot="footer" %}">{{ item.name }}</a></li>
+      {%- endfor %}
+    </ul>
+    <!-- Icons: Font Awesome Free 6.7.2 by @fontawesome, CC BY 4.0, https://fontawesome.com/license/free -->
+    <ul class="social-icons">
+      <li><a href="https://floss.social/@bluesabre" rel="me" aria-label="Mastodon">{% include icons/mastodon.svg %}</a></li>
+      <li><a href="https://bsky.app/profile/bluesabre.org" rel="me" aria-label="Bluesky">{% include icons/bluesky.svg %}</a></li>
+      <li><a href="https://github.com/bluesabre" rel="me" aria-label="GitHub">{% include icons/github.svg %}</a></li>
+      <li><a href="https://www.linkedin.com/in/sean-davis-738b0429" rel="me" aria-label="LinkedIn">{% include icons/linkedin.svg %}</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <p class="container">
+      &copy; {{ site.time | date: '%Y' }} Sean Davis. Content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+      Styled after the <em>Hugoplate</em> theme by <a href="https://github.com/zeon-studio/hugoplate">Zeon Studio</a> (<a href="https://github.com/zeon-studio/hugoplate/blob/main/LICENSE">MIT</a>).
+    </p>
+  </div>
+</footer>
