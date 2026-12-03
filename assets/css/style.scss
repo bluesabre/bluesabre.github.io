@@ -464,6 +464,22 @@ main {
     font-size: 1.728rem;
   }
 
+  // Creator / Maintainer / Contributor pill under the project name.
+  .project-role {
+    display: inline-block;
+    margin: 0.25rem 0 0;
+    padding: 0.1rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--body);
+    color: var(--text-light);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
   p:last-child {
     margin-bottom: 0;
   }

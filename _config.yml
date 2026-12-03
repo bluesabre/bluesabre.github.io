@@ -1,5 +1,7 @@
 title: Sean Davis (bluesabre)
 email: sean@bluesabre.org
+# The home page's <title> is "title · tagline" (see _layouts/default.html).
+tagline: Open Source Projects
 description: Open Source Linux Desktop Projects
 baseurl: ""
 url: "https://bluesabre.github.io"

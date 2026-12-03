@@ -23,13 +23,16 @@ For my blog, professional background, and more about me, visit
 
 <!-- projects -->
 
-## Projects
+## Open Source Projects
 
 <div class="project" markdown="1">
 
 ![Catfish](/assets/img/org.xfce.catfish.png){: .project-icon}
 
 ## Catfish
+
+Maintainer
+{: .project-role}
 
 **Catfish** is a versatile file searching utility. Powered by Python and Gtk, it is beautiful, fast, and reliable.
 
@@ -44,6 +47,9 @@ For my blog, professional background, and more about me, visit
 
 ## Exo
 
+Contributor
+{: .project-role}
+
 **Exo** is an extension library to Xfce, targeted at application development.
 
 ~~Homepage~~ &emsp;
@@ -56,6 +62,9 @@ For my blog, professional background, and more about me, visit
 <div class="project" markdown="1">
 
 ## LightDM GTK+ Greeter
+
+Maintainer
+{: .project-role}
 
 **LightDM GTK+ Greeter** is a greeter (login screen) with moderate system requirements.
 
@@ -72,6 +81,9 @@ For my blog, professional background, and more about me, visit
 
 ## LightDM GTK+ Greeter Settings
 
+Contributor
+{: .project-role}
+
 **LightDM GTK+ Greeter Settings** is an advanced configuration tool for LightDM GTK+ Greeter.
 
 ~~Homepage~~ &emsp;
@@ -86,6 +98,9 @@ For my blog, professional background, and more about me, visit
 ![MenuLibre](/assets/img/org.bluesabre.menulibre.png){: .project-icon}
 
 ## MenuLibre
+
+Creator
+{: .project-role}
 
 **MenuLibre** is an advanced FreeDesktop.org compliant menu editor.
 
@@ -102,6 +117,9 @@ For my blog, professional background, and more about me, visit
 
 ## Mugshot
 
+Creator
+{: .project-role}
+
 **Mugshot** is a lightweight user configuration utility for Linux designed for simplicity and ease of use.
 
 [Homepage]({% include seand-url.html path="/projects/mugshot/" spot="projects" %}) &emsp;
@@ -116,6 +134,9 @@ For my blog, professional background, and more about me, visit
 ![Parole Media Player](/assets/img/org.xfce.parole.png){: .project-icon}
 
 ## Parole Media Player
+
+Maintainer
+{: .project-role}
 
 **Parole Media Player** is a GStreamer based media player for the Xfce desktop environment.
 
@@ -132,6 +153,9 @@ For my blog, professional background, and more about me, visit
 
 ## SGT Puzzles Collection
 
+Creator
+{: .project-role}
+
 **SGT Puzzles Collection** provides a single launcher for all the games in [Simon Tatham's Portable Puzzle Collection](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/)
 
 [Homepage]({% include seand-url.html path="/projects/sgt-launcher/" spot="projects" %}) &emsp;
@@ -144,6 +168,9 @@ For my blog, professional background, and more about me, visit
 <div class="project" markdown="1">
 
 ## Xfce Screensaver
+
+Creator
+{: .project-role}
 
 **Xfce Screensaver** is a screen saver and locker that aims to have
 simple, sane, secure defaults and be well integrated with the desktop.
@@ -160,6 +187,9 @@ simple, sane, secure defaults and be well integrated with the desktop.
 ![Xfce Settings](/assets/img/org.xfce.settings.png){: .project-icon}
 
 ## Xfce Settings
+
+Contributor
+{: .project-role}
 
 **Xfce Settings** is the settings manager for the Xfce desktop environment. It provides access to all configuration for the desktop.
 

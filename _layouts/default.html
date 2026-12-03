@@ -4,8 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {%- comment -%} Keep jekyll-seo-tag's meta tags but drop its JSON-LD; see _includes/json-ld.html. {%- endcomment %}
-    {% capture seo_tags %}{% seo %}{% endcapture -%}
+    {%- comment -%}
+    jekyll-seo-tag always joins titles with " | ", so the <title> is written here.
+    Its meta tags are kept, but its JSON-LD is dropped; see _includes/json-ld.html.
+    {%- endcomment %}
+    {%- if page.url == "/" %}
+    <title>{{ site.title }} · {{ site.tagline }}</title>
+    {%- else %}
+    <title>{{ page.title }} · {{ site.title }}</title>
+    {%- endif %}
+    {% capture seo_tags %}{% seo title=false %}{% endcapture -%}
     {{ seo_tags | split: '<script type="application/ld+json">' | first }}
     {% include json-ld.html %}
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
