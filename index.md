@@ -45,6 +45,26 @@ Maintainer
 
 <div class="project" markdown="1">
 
+![Darkbar](/assets/img/com.github.bluesabre.darkbar.png){: .project-icon}
+
+## Darkbar
+
+Creator
+{: .project-role}
+
+**Darkbar** improves support for dark mode in elementary OS and X11 desktop environments.
+
+[Homepage]({% include seand-url.html path="/projects/darkbar/" spot="projects" %}) &emsp;
+[Git](https://github.com/bluesabre/darkbar) &emsp;
+~~Documentation~~ &emsp;
+[Translations](https://www.transifex.com/bluesabreorg/darkbar)
+
+</div>
+
+<div class="project" markdown="1">
+
+![Xfce](/assets/img/org.xfce.logo.png){: .project-icon}
+
 ## Exo
 
 Contributor
@@ -61,12 +81,14 @@ Contributor
 
 <div class="project" markdown="1">
 
-## LightDM GTK+ Greeter
+![LightDM GTK Greeter](/assets/img/org.xubuntu.lightdm-gtk-greeter.png){: .project-icon}
+
+## LightDM GTK Greeter
 
 Maintainer
 {: .project-role}
 
-**LightDM GTK+ Greeter** is a greeter (login screen) with moderate system requirements.
+**LightDM GTK Greeter** is a greeter (login screen) with moderate system requirements.
 
 [Homepage]({% include seand-url.html path="/projects/lightdm-gtk-greeter/" spot="projects" %}) &emsp;
 [Git](https://github.com/Xubuntu/lightdm-gtk-greeter) &emsp;
@@ -77,14 +99,14 @@ Maintainer
 
 <div class="project" markdown="1">
 
-![LightDM GTK+ Greeter Settings](/assets/img/org.xubuntu.lightdm-gtk-greeter-settings.png){: .project-icon}
+![LightDM GTK Greeter Settings](/assets/img/org.xubuntu.lightdm-gtk-greeter-settings.png){: .project-icon}
 
-## LightDM GTK+ Greeter Settings
+## LightDM GTK Greeter Settings
 
 Contributor
 {: .project-role}
 
-**LightDM GTK+ Greeter Settings** is an advanced configuration tool for LightDM GTK+ Greeter.
+**LightDM GTK Greeter Settings** is an advanced configuration tool for LightDM GTK+ Greeter.
 
 ~~Homepage~~ &emsp;
 [Git](https://github.com/Xubuntu/lightdm-gtk-greeter-settings) &emsp;
@@ -166,6 +188,26 @@ Creator
 </div>
 
 <div class="project" markdown="1">
+
+![Wonder Backup](/assets/img/org.bluesabre.wonderbackup.png){: .project-icon}
+
+## Wonder Backup
+
+Creator
+{: .project-role}
+
+**Wonder Backup** is a free-to-use, platform-independent backup solution powered by Python.
+
+[Homepage]({% include seand-url.html path="/projects/wonderbackup/" spot="projects" %}) &emsp;
+[Git](https://github.com/bluesabre/wonderbackup) &emsp;
+~~Documentation~~ &emsp;
+~~Translations~~
+
+</div>
+
+<div class="project" markdown="1">
+
+![Xfce Screensaver](/assets/img/org.xfce.screensaver.png){: .project-icon}
 
 ## Xfce Screensaver
 
