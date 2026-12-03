@@ -39,7 +39,8 @@ Maintainer
 [Homepage]({% include seand-url.html path="/projects/catfish/" spot="projects" %}) &emsp;
 [Git](https://gitlab.xfce.org/apps/catfish) &emsp;
 [Documentation](https://docs.xfce.org/apps/catfish/start) &emsp;
-[Translations](https://www.transifex.com/xfce/xfce-apps/)
+[Translations](https://www.transifex.com/xfce/xfce-apps/) &emsp;
+[Blog Posts]({% include seand-url.html path="/tags/catfish-file-search/" spot="projects" %})
 
 </div>
 
@@ -57,7 +58,8 @@ Creator
 [Homepage]({% include seand-url.html path="/projects/darkbar/" spot="projects" %}) &emsp;
 [Git](https://github.com/bluesabre/darkbar) &emsp;
 ~~Documentation~~ &emsp;
-[Translations](https://www.transifex.com/bluesabreorg/darkbar)
+[Translations](https://www.transifex.com/bluesabreorg/darkbar) &emsp;
+[Blog Posts]({% include seand-url.html path="/tags/darkbar/" spot="projects" %})
 
 </div>
 
@@ -75,7 +77,8 @@ Contributor
 ~~Homepage~~ &emsp;
 [Git](https://gitlab.xfce.org/xfce/exo) &emsp;
 [Documentation](https://docs.xfce.org/xfce/exo/start) &emsp;
-[Translations](https://www.transifex.com/xfce/exo/)
+[Translations](https://www.transifex.com/xfce/exo/) &emsp;
+[Blog Posts]({% include seand-url.html path="/tags/exo/" spot="projects" %})
 
 </div>
 
@@ -93,7 +96,8 @@ Maintainer
 [Homepage]({% include seand-url.html path="/projects/lightdm-gtk-greeter/" spot="projects" %}) &emsp;
 [Git](https://github.com/Xubuntu/lightdm-gtk-greeter) &emsp;
 [Documentation](https://github.com/Xubuntu/lightdm-gtk-greeter/wiki) &emsp;
-[Translations](https://www.transifex.com/xubuntu/lightdm-gtk-greeter/)
+[Translations](https://www.transifex.com/xubuntu/lightdm-gtk-greeter/) &emsp;
+[Blog Posts]({% include seand-url.html path="/tags/lightdm-gtk-greeter/" spot="projects" %})
 
 </div>
 
@@ -129,7 +133,8 @@ Creator
 [Homepage]({% include seand-url.html path="/projects/menulibre/" spot="projects" %}) &emsp;
 [Git](https://github.com/bluesabre/menulibre) &emsp;
 [Documentation](https://github.com/bluesabre/menulibre/wiki) &emsp;
-[Translations](https://www.transifex.com/bluesabreorg/menulibre/)
+[Translations](https://www.transifex.com/bluesabreorg/menulibre/) &emsp;
+[Blog Posts]({% include seand-url.html path="/tags/menulibre/" spot="projects" %})
 
 </div>
 
@@ -147,7 +152,8 @@ Creator
 [Homepage]({% include seand-url.html path="/projects/mugshot/" spot="projects" %}) &emsp;
 [Git](https://github.com/bluesabre/mugshot) &emsp;
 [Documentation](https://github.com/bluesabre/mugshot/wiki) &emsp;
-[Translations](https://www.transifex.com/bluesabreorg/mugshot/)
+[Translations](https://www.transifex.com/bluesabreorg/mugshot/) &emsp;
+[Blog Posts]({% include seand-url.html path="/tags/mugshot/" spot="projects" %})
 
 </div>
 
@@ -165,7 +171,8 @@ Maintainer
 ~~Homepage~~ &emsp;
 [Git](https://gitlab.xfce.org/apps/parole) &emsp;
 [Documentation](https://docs.xfce.org/apps/parole/start) &emsp;
-[Translations](https://www.transifex.com/xfce/xfce-apps/)
+[Translations](https://www.transifex.com/xfce/xfce-apps/) &emsp;
+[Blog Posts]({% include seand-url.html path="/tags/parole-media-player/" spot="projects" %})
 
 </div>
 
@@ -183,7 +190,8 @@ Creator
 [Homepage]({% include seand-url.html path="/projects/sgt-launcher/" spot="projects" %}) &emsp;
 [Git](https://github.com/bluesabre/sgt-launcher) &emsp;
 [Documentation](https://github.com/bluesabre/sgt-launcher/wiki) &emsp;
-[Translations](https://www.transifex.com/bluesabreorg/sgt-puzzles-collection/)
+[Translations](https://www.transifex.com/bluesabreorg/sgt-puzzles-collection/) &emsp;
+[Blog Posts]({% include seand-url.html path="/tags/sgt-puzzles-collection/" spot="projects" %})
 
 </div>
 
@@ -220,7 +228,8 @@ simple, sane, secure defaults and be well integrated with the desktop.
 ~~Homepage~~ &emsp;
 [Git](https://gitlab.xfce.org/apps/xfce4-screensaver) &emsp;
 [Documentation](https://docs.xfce.org/apps/screensaver/start) &emsp;
-[Translations](https://www.transifex.com/xfce/xfce-apps/)
+[Translations](https://www.transifex.com/xfce/xfce-apps/) &emsp;
+[Blog Posts]({% include seand-url.html path="/tags/xfce-screensaver/" spot="projects" %})
 
 </div>
 
@@ -238,6 +247,7 @@ Contributor
 ~~Homepage~~ &emsp;
 [Git](https://gitlab.xfce.org/xfce/xfce4-settings) &emsp;
 [Documentation](https://docs.xfce.org/xfce/xfce4-settings/start) &emsp;
-[Translations](https://www.transifex.com/xfce/xfce4-settings/)
+[Translations](https://www.transifex.com/xfce/xfce4-settings/) &emsp;
+[Blog Posts]({% include seand-url.html path="/tags/xfce-settings/" spot="projects" %})
 
 </div>
