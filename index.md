@@ -25,7 +25,7 @@ This site is a directory for Xubuntu, Xfce, and Linux resources. If you're looki
 **Exo** is an extension library to Xfce, targeted at application development.
 
 ~~Homepage~~ &emsp;
-[Git](https://gitlab.xfce.org/apps/catfish) &emsp;
+[Git](https://gitlab.xfce.org/xfce/exo) &emsp;
 [Documentation](https://docs.xfce.org/xfce/exo/start) &emsp;
 [Translations](https://www.transifex.com/xfce/exo/)
 
@@ -71,7 +71,7 @@ This site is a directory for Xubuntu, Xfce, and Linux resources. If you're looki
 [Documentation](https://github.com/bluesabre/mugshot/wiki) &emsp;
 [Translations](https://www.transifex.com/bluesabreorg/mugshot/)
 
-![Mugshot](/assets/img/org.xfce.parole.png){: .right-img}
+![Parole Media Player](/assets/img/org.xfce.parole.png){: .right-img}
 
 ## Parole Media Player
 
@@ -82,7 +82,7 @@ This site is a directory for Xubuntu, Xfce, and Linux resources. If you're looki
 [Documentation](https://docs.xfce.org/apps/parole/start) &emsp;
 [Translations](https://www.transifex.com/xfce/xfce-apps/)
 
-![Mugshot](/assets/img/org.bluesabre.sgt-launcher.png){: .right-img}
+![SGT Puzzles Collection](/assets/img/org.bluesabre.sgt-launcher.png){: .right-img}
 
 ## SGT Puzzles Collection
 
