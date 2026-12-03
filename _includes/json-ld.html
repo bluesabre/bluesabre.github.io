@@ -1,0 +1,28 @@
+{%- comment -%}
+Structured data for the home page. Replaces jekyll-seo-tag's JSON-LD, which
+can't set the Person's @id and puts sameAs on the WebSite instead of the
+Person. The author's @id matches the Person on seand.xyz's author page.
+{%- endcomment -%}
+{%- if page.url == "/" -%}
+{%- assign author = site.author -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": {{ "/#website" | absolute_url | jsonify }},
+  "url": {{ "/" | absolute_url | jsonify }},
+  "name": {{ site.title | jsonify }},
+  "description": {{ page.description | default: site.description | jsonify }},
+  "inLanguage": {{ site.lang | jsonify }},
+  "author": {
+    "@type": "Person",
+    "@id": {{ author.id | jsonify }},
+    "name": {{ author.name | jsonify }},
+    "alternateName": "bluesabre",
+    "url": {{ author.url | jsonify }},
+    "image": {{ page.image | absolute_url | jsonify }},
+    "sameAs": {{ author.same_as | jsonify }}
+  }
+}
+</script>
+{%- endif %}
