@@ -46,6 +46,11 @@ footer_nav:
   - { name: Sponsors, url: /sponsors/ }
   - { name: Privacy Policy, url: /privacy/ }
 
+# Sitemaps of the project pages served under this host, listed in the
+# sitemap index at /sitemap.xml next to this site's own /sitemap-pages.xml.
+sub_sitemaps:
+  - /gnome-2-hig-book/sitemap.xml
+
 # _redirects/ holds one front-matter-only page per old path; Jekyll skips
 # underscore folders unless they're listed here.
 include: ['_redirects']
