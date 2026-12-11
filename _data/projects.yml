@@ -1,0 +1,148 @@
+# Project cards on the home page, rendered in this order by
+# _includes/project-card.html.
+#
+#   name:          Card heading (its slug is the heading's id/anchor).
+#   icon:          Image file in /assets/img/.
+#   icon_alt:      Icon alt text; defaults to name.
+#   role:          Creator, Maintainer or Contributor.
+#   description:   Markdown.
+#   homepage:      A seand.xyz path ("/projects/x/", gets UTM tags) or a full URL.
+#   git, docs, translations: Full URLs.
+#   blog_tag:      seand.xyz tag slug; links to /tags/<blog_tag>/.
+#
+# A missing homepage, git, docs or translations link shows struck through;
+# a missing blog_tag leaves the Blog Posts link out.
+
+- name: Catfish
+  icon: org.xfce.catfish.png
+  role: Maintainer
+  description: >-
+    **Catfish** is a versatile file searching utility. Powered by Python and
+    Gtk, it is beautiful, fast, and reliable.
+  homepage: /projects/catfish/
+  git: https://gitlab.xfce.org/apps/catfish
+  docs: https://docs.xfce.org/apps/catfish/start
+  translations: https://www.transifex.com/xfce/xfce-apps/
+  blog_tag: catfish-file-search
+
+- name: Darkbar
+  icon: com.github.bluesabre.darkbar.png
+  role: Creator
+  description: >-
+    **Darkbar** improves support for dark mode in elementary OS and X11
+    desktop environments.
+  homepage: /projects/darkbar/
+  git: https://github.com/bluesabre/darkbar
+  translations: https://www.transifex.com/bluesabreorg/darkbar
+  blog_tag: darkbar
+
+- name: Exo
+  icon: org.xfce.logo.png
+  icon_alt: Xfce
+  role: Contributor
+  description: >-
+    **Exo** is an extension library to Xfce, targeted at application
+    development.
+  git: https://gitlab.xfce.org/xfce/exo
+  docs: https://docs.xfce.org/xfce/exo/start
+  translations: https://www.transifex.com/xfce/exo/
+  blog_tag: exo
+
+- name: LightDM GTK Greeter
+  icon: org.xubuntu.lightdm-gtk-greeter.png
+  role: Maintainer
+  description: >-
+    **LightDM GTK Greeter** is a greeter (login screen) with moderate system
+    requirements.
+  homepage: /projects/lightdm-gtk-greeter/
+  git: https://github.com/Xubuntu/lightdm-gtk-greeter
+  docs: https://github.com/Xubuntu/lightdm-gtk-greeter/wiki
+  translations: https://www.transifex.com/xubuntu/lightdm-gtk-greeter/
+  blog_tag: lightdm-gtk-greeter
+
+- name: LightDM GTK Greeter Settings
+  icon: org.xubuntu.lightdm-gtk-greeter-settings.png
+  role: Contributor
+  description: >-
+    **LightDM GTK Greeter Settings** is an advanced configuration tool for
+    LightDM GTK+ Greeter.
+  git: https://github.com/Xubuntu/lightdm-gtk-greeter-settings
+  docs: https://github.com/Xubuntu/lightdm-gtk-greeter-settings/wiki
+  translations: https://www.transifex.com/xubuntu/lightdm-gtk-greeter-settings/
+
+- name: MenuLibre
+  icon: org.bluesabre.menulibre.png
+  role: Creator
+  description: >-
+    **MenuLibre** is an advanced FreeDesktop.org compliant menu editor.
+  homepage: /projects/menulibre/
+  git: https://github.com/bluesabre/menulibre
+  docs: https://github.com/bluesabre/menulibre/wiki
+  translations: https://www.transifex.com/bluesabreorg/menulibre/
+  blog_tag: menulibre
+
+- name: Mugshot
+  icon: org.bluesabre.mugshot.png
+  role: Creator
+  description: >-
+    **Mugshot** is a lightweight user configuration utility for Linux designed
+    for simplicity and ease of use.
+  homepage: /projects/mugshot/
+  git: https://github.com/bluesabre/mugshot
+  docs: https://github.com/bluesabre/mugshot/wiki
+  translations: https://www.transifex.com/bluesabreorg/mugshot/
+  blog_tag: mugshot
+
+- name: Parole Media Player
+  icon: org.xfce.parole.png
+  role: Maintainer
+  description: >-
+    **Parole Media Player** is a GStreamer based media player for the Xfce
+    desktop environment.
+  git: https://gitlab.xfce.org/apps/parole
+  docs: https://docs.xfce.org/apps/parole/start
+  translations: https://www.transifex.com/xfce/xfce-apps/
+  blog_tag: parole-media-player
+
+- name: SGT Puzzles Collection
+  icon: org.bluesabre.sgt-launcher.png
+  role: Creator
+  description: >-
+    **SGT Puzzles Collection** provides a single launcher for all the games in
+    [Simon Tatham's Portable Puzzle Collection](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/)
+  homepage: /projects/sgt-launcher/
+  git: https://github.com/bluesabre/sgt-launcher
+  docs: https://github.com/bluesabre/sgt-launcher/wiki
+  translations: https://www.transifex.com/bluesabreorg/sgt-puzzles-collection/
+  blog_tag: sgt-puzzles-collection
+
+- name: Wonder Backup
+  icon: org.bluesabre.wonderbackup.png
+  role: Creator
+  description: >-
+    **Wonder Backup** is a free-to-use, platform-independent backup solution
+    powered by Python.
+  homepage: /projects/wonderbackup/
+  git: https://github.com/bluesabre/wonderbackup
+
+- name: Xfce Screensaver
+  icon: org.xfce.screensaver.png
+  role: Creator
+  description: >-
+    **Xfce Screensaver** is a screen saver and locker that aims to have
+    simple, sane, secure defaults and be well integrated with the desktop.
+  git: https://gitlab.xfce.org/apps/xfce4-screensaver
+  docs: https://docs.xfce.org/apps/screensaver/start
+  translations: https://www.transifex.com/xfce/xfce-apps/
+  blog_tag: xfce-screensaver
+
+- name: Xfce Settings
+  icon: org.xfce.settings.png
+  role: Contributor
+  description: >-
+    **Xfce Settings** is the settings manager for the Xfce desktop
+    environment. It provides access to all configuration for the desktop.
+  git: https://gitlab.xfce.org/xfce/xfce4-settings
+  docs: https://docs.xfce.org/xfce/xfce4-settings/start
+  translations: https://www.transifex.com/xfce/xfce4-settings/
+  blog_tag: xfce-settings

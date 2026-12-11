@@ -1,0 +1,38 @@
+{%- comment -%}
+One project card. Usage: {% include project-card.html project=project %}
+Fields are documented at the top of _data/projects.yml.
+{%- endcomment -%}
+{%- assign p = include.project -%}
+
+{%- if p.homepage -%}
+  {%- assign first = p.homepage | slice: 0 -%}
+  {%- if first == "/" -%}
+    {%- capture homepage %}{% include seand-url.html path=p.homepage spot="projects" %}{% endcapture -%}
+  {%- else -%}
+    {%- assign homepage = p.homepage -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign homepage = nil -%}
+{%- endif -%}
+{%- if p.blog_tag -%}
+  {%- capture blog_path %}/tags/{{ p.blog_tag }}/{% endcapture -%}
+  {%- capture blog %}{% include seand-url.html path=blog_path spot="projects" %}{% endcapture -%}
+{%- else -%}
+  {%- assign blog = nil -%}
+{%- endif -%}
+
+<div class="project">
+  <p><img src="{{ '/assets/img/' | append: p.icon | relative_url }}" alt="{{ p.icon_alt | default: p.name | escape }}" class="project-icon" /></p>
+  <h2 id="{{ p.name | slugify }}">{{ p.name | escape }}</h2>
+  <p class="project-role">{{ p.role }}</p>
+  {{ p.description | markdownify }}
+  <p>
+    {%- if homepage %}<a href="{{ homepage | strip | escape }}">Homepage</a>{% else %}<del>Homepage</del>{% endif %}&emsp;
+    {% if p.git %}<a href="{{ p.git | escape }}">Git</a>{% else %}<del>Git</del>{% endif %}&emsp;
+    {% if p.docs %}<a href="{{ p.docs | escape }}">Documentation</a>{% else %}<del>Documentation</del>{% endif %}&emsp;
+    {% if p.translations %}<a href="{{ p.translations | escape }}">Translations</a>{% else %}<del>Translations</del>{% endif %}
+    {%- if blog %}&emsp;
+    <a href="{{ blog | strip | escape }}">Blog Posts</a>
+    {%- endif -%}
+  </p>
+</div>
