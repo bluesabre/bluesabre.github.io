@@ -37,6 +37,7 @@ nav:
   - { name: Donate, url: /donate/ }
 nav_more:
   - { name: Contact, url: /contact/ }
+  - { name: Open Source Portfolio, url: https://bluesabre.github.io/ }
   - { name: Resources, url: /resources/ }
   - { name: Sponsors, url: /sponsors/ }
 footer_nav:
