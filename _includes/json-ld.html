@@ -2,27 +2,69 @@
 Structured data for the home page. Replaces jekyll-seo-tag's JSON-LD, which
 can't set the Person's @id and puts sameAs on the WebSite instead of the
 Person. The author's @id matches the Person on seand.xyz's author page.
+
+Projects with a `schema` type in _data/projects.yml are listed too, with the
+Person as author (role Creator) or maintainer (any other role). Their URLs
+leave out the UTM tags the cards add to seand.xyz links.
 {%- endcomment -%}
 {%- if page.url == "/" -%}
 {%- assign author = site.author -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": {{ "/#website" | absolute_url | jsonify }},
-  "url": {{ "/" | absolute_url | jsonify }},
-  "name": {{ site.title | jsonify }},
-  "description": {{ page.description | default: site.description | jsonify }},
-  "inLanguage": {{ site.lang | jsonify }},
-  "author": {
-    "@type": "Person",
-    "@id": {{ author.id | jsonify }},
-    "name": {{ author.name | jsonify }},
-    "alternateName": "bluesabre",
-    "url": {{ author.url | jsonify }},
-    "image": {{ page.image | absolute_url | jsonify }},
-    "sameAs": {{ author.same_as | jsonify }}
-  }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ "/#website" | absolute_url | jsonify }},
+      "url": {{ "/" | absolute_url | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "description": {{ page.description | default: site.description | jsonify }},
+      "inLanguage": {{ site.lang | jsonify }},
+      "author": { "@id": {{ author.id | jsonify }} }
+    },
+    {
+      "@type": "Person",
+      "@id": {{ author.id | jsonify }},
+      "name": {{ author.name | jsonify }},
+      "alternateName": "bluesabre",
+      "url": {{ author.url | jsonify }},
+      "image": {{ page.image | absolute_url | jsonify }},
+      "sameAs": {{ author.same_as | jsonify }}
+    }
+    {%- for p in site.data.projects %}
+    {%- if p.schema %}
+    {%- if p.homepage -%}
+      {%- assign first = p.homepage | slice: 0 -%}
+      {%- if first == "/" -%}
+        {%- assign url = site.seand | append: p.homepage -%}
+      {%- else -%}
+        {%- assign url = p.homepage -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- assign url = p.git -%}
+    {%- endif -%}
+    {%- if p.role == "Creator" -%}
+      {%- assign relation = "author" -%}
+    {%- else -%}
+      {%- assign relation = "maintainer" -%}
+    {%- endif %},
+    {
+      "@type": {{ p.schema | jsonify }},
+      "@id": {{ p.name | slugify | prepend: "/#" | absolute_url | jsonify }},
+      "name": {{ p.name | jsonify }},
+      "description": {{ p.description | markdownify | strip_html | strip | normalize_whitespace | jsonify }},
+      "url": {{ url | jsonify }},
+      {%- if p.git and p.git != url %}
+      "sameAs": [{{ p.git | jsonify }}],
+      {%- endif %}
+      "image": {{ '/assets/img/' | append: p.icon | absolute_url | jsonify }},
+      "operatingSystem": "Linux",
+      "applicationCategory": "DesktopEnhancementApplication",
+      {{ relation | jsonify }}: { "@id": {{ author.id | jsonify }} }
+    }
+    {%- endif %}
+    {%- endfor %}
+  ]
 }
 </script>
 {%- endif %}

@@ -55,6 +55,19 @@ sub_sitemaps:
 # underscore folders unless they're listed here.
 include: ['_redirects']
 
+# Setting exclude replaces Jekyll 3's defaults, so they're repeated here.
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+
 # Build settings
 markdown: kramdown
 plugins:

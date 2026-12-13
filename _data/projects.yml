@@ -6,8 +6,20 @@
 #   icon_alt:      Icon alt text; defaults to name.
 #   role:          Creator, Maintainer, Contributor, or a title (Technical Lead).
 #   description:   Markdown.
+#   since:         Year I got involved. The card's second pill shows
+#                  "Since <since>", or "<since>–<until>" once the role has ended.
+#   until:         Optional. Year the role ended; equal to since for one year.
+#   summary:       Optional. One line for the card's "My contributions" section.
+#   highlights:    Optional. 2–4 { lead, rest } entries, shown as
+#                  "**lead** — rest", one line each on desktop. Plain text.
+#   schema:        Optional. A schema.org type (SoftwareApplication) to list
+#                  the project in the home page's JSON-LD (_includes/json-ld.html),
+#                  with me as author (role Creator) or maintainer (Maintainer).
 #   homepage:      A seand.xyz path ("/projects/x/", gets UTM tags) or a full URL.
 #   git, docs, translations: Full URLs.
+#   links:         Optional. Extra { label, href } links, shown after Git in
+#                  this order; href is a full URL. Use for sites the fields
+#                  above don't cover, or to label a repository other than "Git".
 #   blog_tag:      seand.xyz tag slug; links to /tags/<blog_tag>/.
 #
 # Only the links a project has are shown; leave a field out to hide its link.
@@ -36,9 +48,15 @@
 - name: Xubuntu
   icon: org.xubuntu.logo.png
   role: Technical Lead
+  since: 2014
   description: >-
     **Xubuntu** is an elegant and easy-to-use Ubuntu flavor powered by the
     Xfce desktop environment.
+  summary: "Leading Xubuntu's engineering, distribution integration, packaging, and release coordination since 2014."
+  highlights:
+    - { lead: "Modernized the application stack", rest: "built apps to fill gaps, moved from GOffice to LibreOffice" }
+    - { lead: "Modernized the infrastructure", rest: "moved the project to GitHub and supported its static sites" }
+    - { lead: "Leading testing and releases", rest: "release management and project coordination" }
   homepage: https://xubuntu.org
   git: https://github.com/Xubuntu
   docs: https://docs.xubuntu.org
@@ -94,10 +112,17 @@
 
 - name: Xfce
   icon: org.xfce.logo.png
-  role: Core Developer (Former)
+  role: Core Developer
+  since: 2012
+  until: 2020
   description: >-
     **Xfce** is a lightweight desktop environment for UNIX-like operating
     systems.
+  summary: "Contributed to desktop modernization, application development, and core component releases from 2012 to 2020."
+  highlights:
+    - { lead: "Advanced the GTK 3 transition", rest: "maintained Exo and Xfce Settings through Xfce 4.14" }
+    - { lead: "Expanded the application ecosystem", rest: "introduced Screensaver, Catfish, and Panel Profiles" }
+    - { lead: "Unified interface design", rest: "improved dialog consistency across desktop components" }
   homepage: https://xfce.org
   git: https://gitlab.xfce.org
   docs: https://docs.xfce.org
@@ -150,10 +175,16 @@
 - name: elementary OS
   icon: io.elementary.logo.png
   icon_alt: elementary
-  role: Contributor (Former)
+  role: Contributor
+  since: 2021
+  until: 2022
   description: >-
     **elementary OS** is a thoughtfully designed, privacy-respecting Linux
     desktop.
+  summary: "Contributed to the desktop experience and system integration for elementary OS 6."
+  highlights:
+    - { lead: "Expanded audio controls", rest: "added device selection and remembered preferences" }
+    - { lead: "Enhanced desktop notifications", rest: "improved image, action, and icon handling" }
   homepage: https://elementary.io
   git: https://github.com/elementary
   docs: https://docs.elementary.io
@@ -199,13 +230,21 @@
   icon: package-x-generic.png
   icon_alt: Package
   role: Package Maintainer
+  since: 2013
   description: >-
     I package Xfce, Xubuntu and my own apps for **Ubuntu**, where I can upload
     Xubuntu's packages, and for **Debian**, where I maintain the packaging in
     Salsa and work with sponsors to upload it.
-  git: https://salsa.debian.org/bluesabre-guest
+  summary: "Maintaining desktop application and distribution packages across Debian and Ubuntu since 2013."
+  highlights:
+    - { lead: "277 Ubuntu uploads", rest: "spanning 61 packages" }
+    - { lead: "Stable release maintenance", rest: "delivered fixes across five Ubuntu LTS generations" }
+    - { lead: "Debian package maintenance", rest: "maintained packaging for seven applications and themes" }
+  links:
+    - { label: Debian Salsa, href: https://salsa.debian.org/bluesabre-guest }
+    - { label: Launchpad, href: https://launchpad.net/~bluesabre/+uploaded-packages }
   contributions:
-    summary: 277 Ubuntu uploads across 61 packages, and Debian packaging for 7, 2013–present  # TODO update counts
+    summary: 277 Ubuntu uploads across 61 packages, and Debian packaging for 7, 2013–present
     commits: https://salsa.debian.org/bluesabre-guest
     items:
       - year: 2026
@@ -231,7 +270,7 @@
         link: { label: Launchpad uploads, href: https://launchpad.net/~bluesabre/+uploaded-packages }
       - year: 2015
         title: Busiest year
-        description: 60 uploads to Ubuntu in a single year, as Xubuntu moved to Xfce 4.12.  # TODO verify
+        description: 60 uploads to Ubuntu in a single year, as Xubuntu moved to Xfce 4.12.
       - year: 2014
         title: Upload rights for Xubuntu
         description: >-
@@ -251,10 +290,16 @@
   icon: image-x-generic.png
   icon_alt: Screenshots
   role: Creator
+  since: 2014
   description: >-
     **appstream.seand.xyz** hosts the screenshots and metadata that software
     centers show for Catfish, MenuLibre, Mugshot, Parole, Xfce Panel Profiles
     and SGT Puzzles Collection.
+  summary: "Created and maintained shared infrastructure supporting application discovery in Linux software centers."
+  highlights:
+    - { lead: "Centralized screenshot hosting", rest: "supported upstream applications and downstream forks" }
+    - { lead: "Modernized hosting infrastructure", rest: "migrated to Hugo and Cloudflare Pages" }
+    - { lead: "Preserved compatibility", rest: "maintained existing published screenshot URLs" }
   homepage: https://appstream.seand.xyz/
   git: https://github.com/bluesabre/screenshots
   contributions:
@@ -285,9 +330,17 @@
 - name: Catfish
   icon: org.xfce.catfish.png
   role: Maintainer
+  since: 2012
+  until: 2022
+  schema: SoftwareApplication
   description: >-
     **Catfish** is a versatile file searching utility. Powered by Python and
     Gtk, it is beautiful, fast, and reliable.
+  summary: "Revitalized and maintained Catfish from 2012 to 2022, expanding its capabilities and modernizing its architecture."
+  highlights:
+    - { lead: "Rebuilt the application", rest: "redesigned the search engine and GTK interface" }
+    - { lead: "Improved security and compatibility", rest: "resolved four CVEs and introduced Wayland support" }
+    - { lead: "Expanded content searching", rest: "added support for PDFs and compressed files" }
   homepage: /projects/catfish/
   git: https://gitlab.xfce.org/apps/catfish
   docs: https://docs.xfce.org/apps/catfish/start
@@ -341,9 +394,17 @@
 - name: Darkbar
   icon: com.github.bluesabre.darkbar.png
   role: Creator
+  since: 2021
+  until: 2022
+  schema: SoftwareApplication
   description: >-
     **Darkbar** improves support for dark mode in elementary OS and X11
     desktop environments.
+  summary: "Developed an application that bridges system appearance preferences and legacy X11 applications."
+  highlights:
+    - { lead: "Extended dark mode compatibility", rest: "synchronized title bars with system preferences" }
+    - { lead: "Adopted desktop standards", rest: "integrated the FreeDesktop.org dark style preference" }
+    - { lead: "Published through AppCenter", rest: "delivered a Flatpak-compatible application" }
   homepage: /projects/darkbar/
   git: https://github.com/bluesabre/darkbar
   translations: https://www.transifex.com/bluesabreorg/darkbar
@@ -375,10 +436,16 @@
 - name: davincibox
   icon: io.github.zelikos.davincibox.png
   role: Original Concept
+  since: 2023
+  until: 2023
   description: >-
     **davincibox** runs DaVinci Resolve on immutable Linux systems like
     Fedora Atomic and Universal Blue. Its container and setup scripts
     are based on my GitHub Gist.
+  summary: "Researched and documented the container-based installation approach that inspired davincibox."
+  highlights:
+    - { lead: "Enabled containerized DaVinci Resolve", rest: "documented Fedora toolbox dependencies and installation" }
+    - { lead: "Provided the project's foundation", rest: "research credited by a project with over 1,000 GitHub stars" }
   git: https://github.com/zelikos/davincibox
   contributions:
     summary: The research behind davincibox, 2023
@@ -400,9 +467,16 @@
 - name: elementary-xfce
   icon: org.shimmerproject.elementary-xfce.png
   role: Contributor
+  since: 2012
+  until: 2023
   description: >-
     **elementary-xfce** is the elementary icon theme, extended and maintained
     for Xfce. It's the default icon theme in Xubuntu.
+  summary: "Expanded and modernized Xubuntu's default icon theme between 2012 and 2023."
+  highlights:
+    - { lead: "Expanded application coverage", rest: "introduced missing icons and updated desktop compatibility" }
+    - { lead: "Modernized the build system", rest: "enabled automated rendering and independent packaging" }
+    - { lead: "Co-created LibreOffice's elementary theme", rest: "subsequently adopted and bundled upstream" }
   git: https://github.com/shimmerproject/elementary-xfce
   contributions:
     summary: My contributions, 2012–2023
@@ -444,9 +518,16 @@
   icon: org.xfce.logo.png
   icon_alt: Xfce
   role: Contributor
+  since: 2015
+  until: 2020
   description: >-
     **Exo** is an extension library to Xfce, targeted at application
     development.
+  summary: "Maintained Exo's releases and modernized its desktop integration from 2015 to 2020."
+  highlights:
+    - { lead: "Completed GTK 3 support", rest: "maintained compatibility with both toolkit generations" }
+    - { lead: "Improved application integration", rest: "synchronized default applications with GIO" }
+    - { lead: "Streamlined the library", rest: "removed deprecated components and consolidated application preferences" }
   git: https://gitlab.xfce.org/xfce/exo
   docs: https://docs.xfce.org/xfce/exo/start
   translations: https://www.transifex.com/xfce/exo/
@@ -480,10 +561,16 @@
   icon: accessories-dictionary.png
   icon_alt: Book
   role: Archivist
+  since: 2022
   description: >-
     An archive of the **GNOME Human Interface Guidelines 2.2.1**, from the
     GNOME 2.32 HIG Book. It's still a practical reference for laying out GTK
     dialogs.
+  summary: "Preserving a historically significant desktop design reference and making it accessible to modern audiences."
+  highlights:
+    - { lead: "Recovered the original guidelines", rest: "restored the book from archived content" }
+    - { lead: "Modernized all 92 pages", rest: "introduced Hugo, Markdown, and light and dark themes" }
+    - { lead: "Preserved historical integrity", rest: "retained original content and page URLs" }
   homepage: https://bluesabre.github.io/gnome-2-hig-book/
   git: https://github.com/bluesabre/gnome-2-hig-book
   contributions:
@@ -514,9 +601,15 @@
 - name: Light Locker
   icon: org.the-cavalry.light-locker.png
   role: Contributor
+  since: 2014
+  until: 2015
   description: >-
     **Light Locker** is a simple session locker that uses LightDM to lock the
-    screen. It was Xubuntu's screen locker from 14.04 onward.
+    screen. It was Xubuntu's screen locker between 2014 and 2018.
+  summary: "Improved screen locking configuration and desktop integration while maintaining Light Locker Settings."
+  highlights:
+    - { lead: "Implemented dynamic configuration", rest: "applied GSettings changes without restarting" }
+    - { lead: "Integrated desktop power management", rest: "coordinated locking and suspend preferences" }
   git: https://github.com/the-cavalry/light-locker
   contributions:
     summary: My contributions to Light Locker, and as maintainer of Light Locker Settings, 2014–2015
@@ -559,9 +652,16 @@
 - name: LightDM GTK Greeter
   icon: org.xubuntu.lightdm-gtk-greeter.png
   role: Maintainer
+  since: 2013
+  schema: SoftwareApplication
   description: >-
     **LightDM GTK Greeter** is a greeter (login screen) with moderate system
     requirements.
+  summary: "Maintaining and evolving the greeter's interface, accessibility, and desktop integration since 2013."
+  highlights:
+    - { lead: "Modernized the greeter architecture", rest: "simplified theming and layered configuration" }
+    - { lead: "Improved accessibility", rest: "integrated on-screen keyboards and assistive technologies" }
+    - { lead: "Expanded customization", rest: "enhanced multi-monitor behavior, session controls, and user preferences" }
   homepage: /projects/lightdm-gtk-greeter/
   git: https://github.com/Xubuntu/lightdm-gtk-greeter
   docs: https://github.com/Xubuntu/lightdm-gtk-greeter/wiki
@@ -602,9 +702,15 @@
 - name: LightDM GTK Greeter Settings
   icon: org.xubuntu.lightdm-gtk-greeter-settings.png
   role: Contributor
+  since: 2014
   description: >-
     **LightDM GTK Greeter Settings** is an advanced configuration tool for
     LightDM GTK+ Greeter.
+  summary: "Expanded configuration capabilities and maintained compatibility with evolving Linux desktop technologies."
+  highlights:
+    - { lead: "Introduced multi-monitor configuration", rest: "added a dedicated configuration interface" }
+    - { lead: "Expanded configuration support", rest: "enabled layered settings files" }
+    - { lead: "Improved system compatibility", rest: "addressed GTK 3 themes and privilege escalation" }
   git: https://github.com/Xubuntu/lightdm-gtk-greeter-settings
   docs: https://github.com/Xubuntu/lightdm-gtk-greeter-settings/wiki
   translations: https://www.transifex.com/xubuntu/lightdm-gtk-greeter-settings/
@@ -630,8 +736,15 @@
 - name: MenuLibre
   icon: org.bluesabre.menulibre.png
   role: Creator
+  since: 2012
+  schema: SoftwareApplication
   description: >-
     **MenuLibre** is an advanced FreeDesktop.org compliant menu editor.
+  summary: "Creating and maintaining a standards-compliant application menu editor since 2012."
+  highlights:
+    - { lead: "Implemented FreeDesktop.org specifications", rest: "rebuilt the application around desktop standards" }
+    - { lead: "Expanded desktop interoperability", rest: "supported major Linux desktop environments" }
+    - { lead: "Simplified advanced launcher editing", rest: "introduced command editing, testing, and diagnostics" }
   homepage: /projects/menulibre/
   git: https://github.com/bluesabre/menulibre
   docs: https://github.com/bluesabre/menulibre/wiki
@@ -684,9 +797,16 @@
 - name: Mugshot
   icon: org.bluesabre.mugshot.png
   role: Creator
+  since: 2013
+  schema: SoftwareApplication
   description: >-
     **Mugshot** is a lightweight user configuration utility for Linux designed
     for simplicity and ease of use.
+  summary: "Developed and maintained a lightweight user profile management application since 2013."
+  highlights:
+    - { lead: "Integrated system account management", rest: "supported AccountsService and sudo-aware editing" }
+    - { lead: "Implemented webcam integration", rest: "maintained compatibility across multimedia framework changes" }
+    - { lead: "Modernized the codebase", rest: "migrated to GDBus and newer Python releases" }
   homepage: /projects/mugshot/
   git: https://github.com/bluesabre/mugshot
   docs: https://github.com/bluesabre/mugshot/wiki
@@ -726,9 +846,17 @@
 - name: Parole Media Player
   icon: org.xfce.parole.png
   role: Maintainer
+  since: 2012
+  until: 2021
+  schema: SoftwareApplication
   description: >-
     **Parole Media Player** is a GStreamer based media player for the Xfce
     desktop environment.
+  summary: "Revitalized and maintained Xfce's media player from 2012 to 2021."
+  highlights:
+    - { lead: "Modernized the multimedia stack", rest: "migrated to GTK 3 and GStreamer 1.0" }
+    - { lead: "Improved playback reliability", rest: "resolved video output and playback issues" }
+    - { lead: "Enhanced the user experience", rest: "introduced mini mode, overlay controls, and playlist improvements" }
   git: https://gitlab.xfce.org/apps/parole
   docs: https://docs.xfce.org/apps/parole/start
   translations: https://www.transifex.com/xfce/xfce-apps/
@@ -769,9 +897,15 @@
 - name: SGT Puzzles Collection
   icon: org.bluesabre.sgt-launcher.png
   role: Creator
+  since: 2016
+  schema: SoftwareApplication
   description: >-
     **SGT Puzzles Collection** provides a single launcher for all the games in
     [Simon Tatham's Portable Puzzle Collection](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/)
+  summary: "Created a unified puzzle launcher with support for traditional and modern Linux desktops."
+  highlights:
+    - { lead: "Consolidated application launchers", rest: "reduced menu clutter with a single interface" }
+    - { lead: "Expanded platform compatibility", rest: "enabled GNOME, Wayland, and Flatpak support" }
   homepage: /projects/sgt-launcher/
   git: https://github.com/bluesabre/sgt-launcher
   docs: https://github.com/bluesabre/sgt-launcher/wiki
@@ -804,9 +938,17 @@
 - name: Wonder Backup
   icon: org.bluesabre.wonderbackup.png
   role: Creator
+  since: 2010
+  until: 2010
+  schema: SoftwareApplication
   description: >-
     **Wonder Backup** is a free-to-use, platform-independent backup solution
     powered by Python.
+  summary: "Designed and developed a cross-platform backup application as my 2010 computer science senior project at Berea College."
+  highlights:
+    - { lead: "Implemented cross-platform backups", rest: "supported Windows, macOS, and Linux" }
+    - { lead: "Developed dual interfaces", rest: "provided graphical and command-line operation" }
+    - { lead: "Protected backup integrity", rest: "implemented incremental backups, error logging, and configuration validation" }
   homepage: /projects/wonderbackup/
   git: https://github.com/bluesabre/wonderbackup
   contributions:
@@ -830,9 +972,17 @@
 - name: Xfce Screensaver
   icon: org.xfce.screensaver.png
   role: Creator
+  since: 2018
+  until: 2021
+  schema: SoftwareApplication
   description: >-
     **Xfce Screensaver** is a screen saver and locker that aims to have
     simple, sane, secure defaults and be well integrated with the desktop.
+  summary: "Created and developed a screen locker closely integrated with the Xfce desktop environment."
+  highlights:
+    - { lead: "Established a native Xfce screensaver", rest: "adapted MATE Screensaver with Xfconf integration" }
+    - { lead: "Improved session locking", rest: "implemented suspend locking and session manager integration" }
+    - { lead: "Delivered distribution adoption", rest: "became Xubuntu's default locker and joined the Xfce release cycle" }
   git: https://gitlab.xfce.org/apps/xfce4-screensaver
   docs: https://docs.xfce.org/apps/screensaver/start
   translations: https://www.transifex.com/xfce/xfce-apps/
@@ -872,9 +1022,16 @@
 - name: Xfce Settings
   icon: org.xfce.settings.png
   role: Contributor
+  since: 2012
+  until: 2022
   description: >-
     **Xfce Settings** is the settings manager for the Xfce desktop
     environment. It provides access to all configuration for the desktop.
+  summary: "Modernized Xfce's configuration tools and maintained core settings releases between 2012 and 2022."
+  highlights:
+    - { lead: "Led the GTK 3 migration", rest: "modernized settings interfaces for Xfce 4.14" }
+    - { lead: "Improved display configuration", rest: "enhanced multi-monitor detection and visualization" }
+    - { lead: "Consolidated application preferences", rest: "integrated MIME handling and Flatpak application support" }
   git: https://gitlab.xfce.org/xfce/xfce4-settings
   docs: https://docs.xfce.org/xfce/xfce4-settings/start
   translations: https://www.transifex.com/xfce/xfce4-settings/
