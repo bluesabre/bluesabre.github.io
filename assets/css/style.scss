@@ -684,7 +684,9 @@ html:has(dialog.contrib[open]) {
   img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    // Shrink large screenshots to fit; show small ones at their own size,
+    // centered, rather than blowing them up.
+    object-fit: scale-down;
 
     &[hidden] { display: none; }
   }
