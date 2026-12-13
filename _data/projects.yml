@@ -17,6 +17,9 @@
 #                  with me as author (role Creator) or maintainer (Maintainer).
 #   homepage:      A seand.xyz path ("/projects/x/", gets UTM tags) or a full URL.
 #   git, docs, translations: Full URLs.
+#   links:         Optional. Extra { label, href } links, shown after Git in
+#                  this order; href is a full URL. Use for sites the fields
+#                  above don't cover, or to label a repository other than "Git".
 #   blog_tag:      seand.xyz tag slug; links to /tags/<blog_tag>/.
 #
 # Only the links a project has are shown; leave a field out to hide its link.
@@ -234,12 +237,14 @@
     Salsa and work with sponsors to upload it.
   summary: "Maintaining desktop application and distribution packages across Debian and Ubuntu since 2013."
   highlights:
-    - { lead: "277 Ubuntu uploads", rest: "spanning 61 packages" }  # TODO update counts
+    - { lead: "277 Ubuntu uploads", rest: "spanning 61 packages" }
     - { lead: "Stable release maintenance", rest: "delivered fixes across five Ubuntu LTS generations" }
-    - { lead: "Debian package maintenance", rest: "maintained packaging for seven applications and themes" }  # TODO update counts
-  git: https://salsa.debian.org/bluesabre-guest  # TODO add Launchpad
+    - { lead: "Debian package maintenance", rest: "maintained packaging for seven applications and themes" }
+  links:
+    - { label: Debian Salsa, href: https://salsa.debian.org/bluesabre-guest }
+    - { label: Launchpad, href: https://launchpad.net/~bluesabre/+uploaded-packages }
   contributions:
-    summary: 277 Ubuntu uploads across 61 packages, and Debian packaging for 7, 2013–present  # TODO update counts
+    summary: 277 Ubuntu uploads across 61 packages, and Debian packaging for 7, 2013–present
     commits: https://salsa.debian.org/bluesabre-guest
     items:
       - year: 2026
@@ -265,7 +270,7 @@
         link: { label: Launchpad uploads, href: https://launchpad.net/~bluesabre/+uploaded-packages }
       - year: 2015
         title: Busiest year
-        description: 60 uploads to Ubuntu in a single year, as Xubuntu moved to Xfce 4.12.  # TODO verify
+        description: 60 uploads to Ubuntu in a single year, as Xubuntu moved to Xfce 4.12.
       - year: 2014
         title: Upload rights for Xubuntu
         description: >-

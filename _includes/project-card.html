@@ -60,6 +60,7 @@ Fields are documented at the top of _data/projects.yml.
   {%- capture links -%}
     {%- if homepage %}<a href="{{ homepage | strip | escape }}">Homepage</a>|{% endif -%}
     {%- if p.git %}<a href="{{ p.git | escape }}">Git</a>|{% endif -%}
+    {%- for l in p.links %}<a href="{{ l.href | escape }}">{{ l.label | escape }}</a>|{% endfor -%}
     {%- if p.docs %}<a href="{{ p.docs | escape }}">Documentation</a>|{% endif -%}
     {%- if p.translations %}<a href="{{ p.translations | escape }}">Translations</a>|{% endif -%}
     {%- if blog %}<a href="{{ blog | strip | escape }}">Blog Posts</a>|{% endif -%}
