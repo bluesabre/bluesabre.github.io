@@ -1,0 +1,102 @@
+{%- comment -%}
+A project's Contributions dialog, opened from its card's "Contributions" button
+by assets/js/contributions.js. Usage:
+  {% include project-contributions.html project=project %}
+Only include it for projects with `contributions` (see _data/projects.yml).
+It's rendered outside the page's .content so prose styles don't reach it.
+{%- endcomment -%}
+{%- assign p = include.project -%}
+{%- assign c = p.contributions -%}
+{%- assign slug = p.name | slugify -%}
+{%- assign shots = c.screenshots -%}
+{%- assign shot_count = shots | size -%}
+
+{%- if p.blog_tag -%}
+  {%- capture blog_path %}/tags/{{ p.blog_tag }}/{% endcapture -%}
+  {%- capture blog %}{% include seand-url.html path=blog_path spot="contributions" %}{% endcapture -%}
+{%- else -%}
+  {%- assign blog = nil -%}
+{%- endif -%}
+{%- if c.commits contains "github.com" -%}
+  {%- assign forge = "GitHub" -%}
+{%- else -%}
+  {%- assign forge = "GitLab" -%}
+{%- endif -%}
+
+<dialog class="contrib{% if shot_count == 0 %} contrib--no-shots{% endif %}" id="contrib-{{ slug }}" aria-labelledby="contrib-{{ slug }}-title">
+  <header class="contrib-header">
+    <div>
+      <p class="contrib-kicker">Contributions</p>
+      <h2 class="contrib-title" id="contrib-{{ slug }}-title">{{ p.name | escape }}</h2>
+      {%- if c.summary %}
+      <p class="contrib-summary contrib-summary--desktop">{{ c.summary | escape }}</p>
+      {%- endif %}
+    </div>
+    <button type="button" class="contrib-icon-btn contrib-close" data-contrib-close aria-label="Close">{% include icons/x.svg %}</button>
+  </header>
+
+  <div class="contrib-body">
+    {%- if shot_count > 0 %}
+    <section class="contrib-gallery" aria-label="Screenshots">
+      <div class="contrib-stage">
+        <div class="contrib-frame" tabindex="0" aria-label="Screenshots; use the arrow keys to browse">
+          {%- for shot in shots %}
+          <img src="{{ '/assets/img/' | append: shot.src | relative_url }}" alt="{{ shot.alt | default: shot.caption | escape }}" loading="lazy" data-caption="{{ shot.caption | escape }}"{% unless forloop.first %} hidden{% endunless %}>
+          {%- endfor %}
+        </div>
+        {%- if shot_count > 1 %}
+        <button type="button" class="contrib-icon-btn contrib-prev" data-contrib-prev aria-label="Previous screenshot">{% include icons/caret-left.svg %}</button>
+        <button type="button" class="contrib-icon-btn contrib-next" data-contrib-next aria-label="Next screenshot">{% include icons/caret-right.svg %}</button>
+        {%- endif %}
+      </div>
+      <div class="contrib-caption-row">
+        <p class="contrib-caption" aria-live="polite">{{ shots[0].caption | escape }}</p>
+        {%- if shot_count > 1 %}
+        <div class="contrib-dots">
+          {%- for shot in shots %}
+          <button type="button" class="contrib-dot" data-contrib-dot="{{ forloop.index0 }}" aria-label="Screenshot {{ forloop.index }}: {{ shot.caption | escape }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="contrib-list" aria-label="Contributions">
+      {%- if c.summary %}
+      <p class="contrib-summary contrib-summary--mobile">{{ c.summary | escape }}</p>
+      {%- endif %}
+      <ol class="contrib-timeline">
+        {%- for item in c.items %}
+        <li>
+          {%- if item.year %}<p class="contrib-year">{{ item.year }}</p>{% endif %}
+          <h3 class="contrib-item-title">{{ item.title | escape }}</h3>
+          {%- if item.description %}
+          <div class="contrib-desc">{{ item.description | markdownify }}</div>
+          {%- endif %}
+          {%- if item.link %}
+          {%- assign href_first = item.link.href | slice: 0 -%}
+          {%- if href_first == "/" -%}
+            {%- capture href %}{% include seand-url.html path=item.link.href spot="contributions" %}{% endcapture -%}
+          {%- else -%}
+            {%- assign href = item.link.href -%}
+          {%- endif %}
+          <a class="contrib-link" href="{{ href | strip | escape }}">{{ item.link.label | default: item.link.href | escape }}</a>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+  </div>
+
+  {%- if c.commits or blog %}
+  <footer class="contrib-footer">
+    {%- if c.commits %}
+    <a class="btn btn-primary" href="{{ c.commits | escape }}"><span>All commits<span class="contrib-forge"> on {{ forge }}</span></span></a>
+    {%- endif %}
+    {%- if blog %}
+    <a class="btn btn-outline-primary" href="{{ blog | strip | escape }}">Blog posts</a>
+    {%- endif %}
+  </footer>
+  {%- endif %}
+</dialog>

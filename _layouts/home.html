@@ -2,10 +2,8 @@
 layout: default
 ---
 {%- comment -%}
-index.md holds the intro, then a <!-- projects --> marker, then the project
-cards; the intro goes in the author section and the rest below it.
-{%- endcomment -%}
-{%- assign parts = content | split: "<!-- projects -->" %}
+index.md holds the intro; the project cards come from _data/projects.yml.
+{%- endcomment %}
 
 <section class="section-sm author">
   <div class="container narrow">
@@ -15,7 +13,7 @@ cards; the intro goes in the author section and the rest below it.
     </picture>
     <h1 class="h3 author-name">{{ page.heading | default: page.title }}</h1>
     <div class="content">
-      {{ parts[0] }}
+      {{ content }}
     </div>
     <p class="author-actions">
       <a class="btn btn-primary" href="{% include seand-url.html path="/authors/sean-davis/" spot="intro-button" %}">{% include icons/globe.svg %} seand.xyz</a>
@@ -27,6 +25,16 @@ cards; the intro goes in the author section and the rest below it.
 
 <section class="section-sm projects">
   <div class="container narrow content">
-    {{ parts[1] }}
+    <h2 id="open-source-projects">Open Source Projects</h2>
+    {%- for project in site.data.projects %}
+    {% include project-card.html project=project %}
+    {%- endfor %}
   </div>
 </section>
+
+{%- for project in site.data.projects %}
+{%- if project.contributions %}
+{% include project-contributions.html project=project %}
+{%- endif %}
+{%- endfor %}
+<script src="{{ '/assets/js/contributions.js' | relative_url }}" defer></script>

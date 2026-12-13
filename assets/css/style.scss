@@ -464,10 +464,18 @@ main {
     font-size: 1.728rem;
   }
 
-  // Creator / Maintainer / Contributor pill under the project name.
+  // Role pill and Contributions button, under the project name.
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0.25rem;
+  }
+
+  // Creator / Maintainer / Contributor pill.
   .project-role {
     display: inline-block;
-    margin: 0.25rem 0 0;
     padding: 0.1rem 0.65rem;
     border: 1px solid var(--border);
     border-radius: 999px;
@@ -496,6 +504,454 @@ main {
   height: 48px;
   margin: 0 0 0.75rem 1rem;
   border-radius: 0 !important;
+}
+
+// The card's "Contributions →" button: a role pill with a --primary outline.
+.project-contrib-btn {
+  display: inline-block;
+  padding: 0.1rem 0.65rem;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+
+  &:hover {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  &[hidden] { display: none; }
+}
+
+// ---------------------------------------------------------------- contributions dialog
+// _includes/project-contributions.html, driven by assets/js/contributions.js.
+// Below md it's a full-screen sheet; from md up, a split dialog with the
+// gallery on the left. Sizes are px, as in the design handoff.
+
+html:has(dialog.contrib[open]) {
+  overflow: hidden;
+}
+
+.contrib {
+  --contrib-backdrop: rgba(0, 0, 0, 0.35);
+  --contrib-shadow: 0 4px 40px rgba(0, 0, 0, 0.12);
+
+  // Full-screen sheet.
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--body);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.625;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background: var(--contrib-backdrop);
+    backdrop-filter: blur(2px);
+  }
+
+  p { margin: 0; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .contrib {
+    --contrib-backdrop: rgba(0, 0, 0, 0.65);
+    --contrib-shadow: var(--shadow);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contrib[open] { animation: contrib-in 0.15s ease-out; }
+  .contrib[open]::backdrop { animation: contrib-fade 0.15s ease-out; }
+}
+
+@keyframes contrib-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes contrib-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.contrib-icon-btn {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--body);
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+
+  svg { width: 16px; height: 16px; }
+
+  &:hover { border-color: var(--primary); }
+}
+
+.contrib-close {
+  background: transparent;
+
+  svg { width: 18px; height: 18px; }
+
+  &:hover { background: var(--theme-light); }
+}
+
+.contrib-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 12px 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.contrib-kicker {
+  color: var(--text);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.contrib-title {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.contrib-summary {
+  color: var(--text);
+}
+
+.contrib-summary--desktop { display: none; }
+
+.contrib .contrib-summary--mobile { margin-bottom: 16px; }
+
+.contrib-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+// Gallery: frame, then [prev] caption + dots [next] below it.
+.contrib-gallery {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--theme-light);
+}
+
+.contrib-stage { display: contents; }
+
+.contrib-frame {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--body);
+  touch-action: pan-y;
+
+  img {
+    width: 100%;
+    height: 100%;
+    // Shrink large screenshots to fit; show small ones at their own size,
+    // centered, rather than blowing them up.
+    object-fit: scale-down;
+
+    &[hidden] { display: none; }
+  }
+}
+
+.contrib-prev { grid-column: 1; grid-row: 2; }
+.contrib-next { grid-column: 3; grid-row: 2; }
+
+.contrib-caption-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  grid-column: 2;
+  grid-row: 2;
+  text-align: center;
+}
+
+.contrib-caption {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.contrib-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.contrib-dot {
+  width: 20px;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--border);
+  cursor: pointer;
+
+  &[aria-current="true"] { background: var(--primary); }
+}
+
+// Timeline.
+.contrib-list {
+  padding: 20px 16px 8px;
+}
+
+.contrib-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding: 0 0 20px 26px; // 12px rail + 14px gap
+
+    // Node.
+    &::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: -0.5px;
+      box-sizing: content-box; // 13px across, centred on the 12px rail
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      background: var(--body);
+    }
+
+    // Line down to the next node.
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 19px;
+      bottom: 0;
+      left: 5.5px;
+      width: 1px;
+      background: var(--border);
+    }
+  }
+}
+
+.contrib-year {
+  color: var(--text-light);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.contrib-item-title {
+  color: var(--text-dark);
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.contrib-desc {
+  text-wrap: pretty;
+
+  p { margin: 0; }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.contrib-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover { color: var(--text-dark); }
+}
+
+.contrib-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 16px calc(20px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+
+  .btn {
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 16px;
+    font-size: 15px;
+  }
+}
+
+.contrib-forge { display: none; }
+
+@media (min-width: $md) {
+  .contrib {
+    width: 1100px;
+    height: 640px;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 2rem);
+    margin: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--contrib-shadow);
+    font-size: 16px;
+    overflow: hidden;
+
+    &[open] {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "gallery header"
+        "gallery list"
+        "gallery footer";
+    }
+  }
+
+  .contrib--no-shots {
+    width: 640px;
+
+    &[open] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "header" "list" "footer";
+    }
+  }
+
+  .contrib-header {
+    grid-area: header;
+    align-items: flex-start;
+    padding: 24px 24px 16px 32px;
+    border-bottom: 0;
+  }
+
+  .contrib-kicker,
+  .contrib-summary--mobile { display: none; }
+
+  .contrib-summary--desktop {
+    display: block;
+    font-size: 15px;
+  }
+
+  .contrib-title { font-size: 1.728rem; }
+
+  .contrib-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .contrib-body { display: contents; }
+
+  .contrib-gallery {
+    grid-area: gallery;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 24px;
+    border-right: 1px solid var(--border);
+    border-bottom: 0;
+  }
+
+  .contrib-stage {
+    position: relative;
+    display: block;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .contrib-frame {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .contrib-prev,
+  .contrib-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .contrib-prev { left: 12px; }
+  .contrib-next { right: 12px; }
+
+  .contrib-caption-row {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+  }
+
+  .contrib-dot {
+    width: 24px;
+    height: 6px;
+  }
+
+  .contrib-list {
+    grid-area: list;
+    overflow: auto;
+    padding: 8px 32px 24px;
+  }
+
+  .contrib-timeline li {
+    padding-left: 28px; // 12px rail + 16px gap
+
+    &::before { top: 8px; }
+    &:not(:last-child)::after { top: 21px; }
+  }
+
+  .contrib-year { font-size: 12.8px; }
+  .contrib-item-title { font-size: 16px; }
+  .contrib-desc { font-size: 15px; }
+  .contrib-link { font-size: 14px; }
+
+  .contrib-footer {
+    grid-area: footer;
+    display: flex;
+    gap: 12px;
+    padding: 16px 32px;
+
+    .btn { min-height: 0; }
+  }
+
+  .contrib-forge { display: inline; }
 }
 
 // ---------------------------------------------------------------- 404
