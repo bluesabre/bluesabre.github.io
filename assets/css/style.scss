@@ -430,6 +430,22 @@ main {
   font-weight: 400;
 }
 
+.author-role {
+  margin: 1rem 0 0;
+  text-align: center;
+  color: var(--text-dark);
+  font-family: var(--font-secondary);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.author-motto {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  color: var(--text-light);
+  font-style: italic;
+}
+
 .author .content {
   margin-top: 1.5rem;
 }
