@@ -15,6 +15,7 @@ $xl: 1280px;
   --primary: #121212;
   --body: #fff;
   --border: #eaeaea;
+  --border-subtle: #f0f0f0;
   --theme-light: #f6f6f6;
   --text: #444444;
   --text-dark: #040404;
@@ -32,6 +33,7 @@ $xl: 1280px;
     --primary: #fff;
     --body: #1c1c1c;
     --border: #3e3e3e;
+    --border-subtle: #2e2e2e;
     --theme-light: #222222;
     --text: #b4afb6;
     --text-dark: #fff;
@@ -440,6 +442,58 @@ main {
   margin: 2.5rem 0 0;
 }
 
+// "At a Glance" numbers between the intro and the projects.
+.highlights {
+  padding-bottom: 0;
+
+  h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+  @media (min-width: $md) { grid-template-columns: repeat(4, 1fr); }
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--theme-light);
+    text-align: center;
+  }
+
+  // The value comes after its label in the markup but reads first.
+  dd {
+    order: -1;
+    margin: 0;
+    color: var(--text-dark);
+    font-family: var(--font-secondary);
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  dt {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+}
+
+.highlights-skills {
+  margin: 1.25rem 0 0;
+  color: var(--text-light);
+  text-align: center;
+}
+
 .projects .content > h2 {
   margin-bottom: 1.5rem;
   text-align: center;
@@ -488,6 +542,83 @@ main {
     text-transform: uppercase;
   }
 
+  // "My contributions": heading, history link, summary and highlights.
+  .project-contrib-section {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .project-contrib-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .project-contrib-heading {
+    margin: 0;
+    color: var(--text-dark);
+    font-family: var(--font-secondary);
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+
+  // A button that looks like a link; opens the Contributions dialog.
+  .project-history-btn {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-dark);
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+
+    &:hover { color: var(--primary); }
+    &[hidden] { display: none; }
+  }
+
+  .project-contrib-summary {
+    margin: 0.25rem 0 0.75rem;
+    color: var(--text);
+    font-size: 0.9375rem;
+  }
+
+  .project-highlights {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+      padding: 0.25rem 0;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text);
+      font-size: 0.9375rem;
+    }
+
+    strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
   p:last-child {
     margin-bottom: 0;
   }
@@ -507,29 +638,6 @@ main {
 }
 
 // The card's "Contributions →" button: a role pill with a --primary outline.
-.project-contrib-btn {
-  display: inline-block;
-  padding: 0.1rem 0.65rem;
-  border: 1px solid var(--primary);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-dark);
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  line-height: 1.6;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
-
-  &:hover {
-    background: var(--primary);
-    color: var(--on-primary);
-  }
-
-  &[hidden] { display: none; }
-}
 
 // ---------------------------------------------------------------- contributions dialog
 // _includes/project-contributions.html, driven by assets/js/contributions.js.

@@ -26,12 +26,37 @@ Fields are documented at the top of _data/projects.yml.
   <h2 id="{{ p.name | slugify }}">{{ p.name | escape }}</h2>
   <div class="project-meta">
     <span class="project-role">{{ p.role }}</span>
-    {%- if p.contributions %}
-    <button type="button" class="project-contrib-btn" data-contrib-open="contrib-{{ p.name | slugify }}" aria-haspopup="dialog" hidden>Contributions &rarr;</button>
+    {%- if p.since %}
+    <span class="project-role">
+      {%- if p.until == p.since %}{{ p.since }}
+      {%- elsif p.until %}{{ p.since }}&ndash;{{ p.until }}
+      {%- else %}Since {{ p.since }}{% endif -%}
+    </span>
     {%- endif %}
   </div>
   {{ p.description | markdownify }}
-  {%- comment %} Only the links this project has, joined by em spaces. {% endcomment -%}
+  {%- if p.summary or p.highlights %}
+  <div class="project-contrib-section">
+    <div class="project-contrib-header">
+      <h3 class="project-contrib-heading">My contributions</h3>
+      {%- if p.contributions %}
+      {%- comment %} Shown by assets/js/contributions.js once the dialog can open. {% endcomment %}
+      <button type="button" class="project-history-btn" data-contrib-open="contrib-{{ p.name | slugify }}" aria-haspopup="dialog" aria-label="Contribution history for {{ p.name | escape }}" hidden>Contribution history &rarr;</button>
+      {%- endif %}
+    </div>
+    {%- if p.summary %}
+    <p class="project-contrib-summary">{{ p.summary | escape }}</p>
+    {%- endif %}
+    {%- if p.highlights %}
+    <ul class="project-highlights">
+      {%- for h in p.highlights %}
+      <li><strong>{{ h.lead | escape }}</strong> &mdash; {{ h.rest | escape }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+  {%- endif %}
+  {%- comment %} Only the links this project has; the gaps come from CSS. {% endcomment -%}
   {%- capture links -%}
     {%- if homepage %}<a href="{{ homepage | strip | escape }}">Homepage</a>|{% endif -%}
     {%- if p.git %}<a href="{{ p.git | escape }}">Git</a>|{% endif -%}
@@ -41,6 +66,6 @@ Fields are documented at the top of _data/projects.yml.
   {%- endcapture -%}
   {%- assign links = links | split: "|" -%}
   {%- if links.size > 0 %}
-  <p>{{ links | join: "&emsp;" }}</p>
+  <p class="project-links">{{ links | join: " " }}</p>
   {%- endif %}
 </div>
