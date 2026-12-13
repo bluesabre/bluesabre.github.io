@@ -31,3 +31,10 @@ index.md holds the intro; the project cards come from _data/projects.yml.
     {%- endfor %}
   </div>
 </section>
+
+{%- for project in site.data.projects %}
+{%- if project.contributions %}
+{% include project-contributions.html project=project %}
+{%- endif %}
+{%- endfor %}
+<script src="{{ '/assets/js/contributions.js' | relative_url }}" defer></script>

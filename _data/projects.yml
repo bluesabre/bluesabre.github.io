@@ -4,14 +4,283 @@
 #   name:          Card heading (its slug is the heading's id/anchor).
 #   icon:          Image file in /assets/img/.
 #   icon_alt:      Icon alt text; defaults to name.
-#   role:          Creator, Maintainer or Contributor.
+#   role:          Creator, Maintainer, Contributor, or a title (Technical Lead).
 #   description:   Markdown.
 #   homepage:      A seand.xyz path ("/projects/x/", gets UTM tags) or a full URL.
 #   git, docs, translations: Full URLs.
 #   blog_tag:      seand.xyz tag slug; links to /tags/<blog_tag>/.
 #
-# A missing homepage, git, docs or translations link shows struck through;
-# a missing blog_tag leaves the Blog Posts link out.
+# Only the links a project has are shown; leave a field out to hide its link.
+#
+#   contributions: Optional. Adds a "Contributions" button to the card that
+#                  opens a dialog (_includes/project-contributions.html):
+#
+#     contributions:
+#       summary: My contributions as maintainer, 2012–present
+#       commits: https://gitlab.xfce.org/apps/catfish/-/commits/master?author=Sean%20Davis
+#       screenshots:       # src is a file in /assets/img/, like icon; alt
+#                          # defaults to caption. Zero, one or more.
+#         - { src: projects/catfish/search.png, caption: Search results, alt: … }
+#       items:             # Timeline, newest first. description is Markdown;
+#                          # year, description and link are optional.
+#         - year: 2023
+#           title: Rewrote the search backend
+#           description: Merged the search engines into one async pipeline.
+#           link: { label: "!84", href: https://gitlab.xfce.org/… }
+#                          # link href: a full URL, a seand.xyz path
+#                          # (/blog/…, gets UTM tags) or #card-anchor.
+#
+#   The commits button says "on GitHub" for github.com URLs, else "on GitLab";
+#   the Blog posts button uses blog_tag. Either is left out when missing.
+
+- name: Xubuntu
+  icon: org.xubuntu.logo.png
+  role: Technical Lead
+  description: >-
+    **Xubuntu** is an elegant and easy-to-use Ubuntu flavor powered by the
+    Xfce desktop environment.
+  homepage: https://xubuntu.org
+  git: https://github.com/Xubuntu
+  docs: https://docs.xubuntu.org
+  translations: https://explore.transifex.com/xubuntu/
+  blog_tag: xubuntu
+  contributions:
+    summary: My contributions since 2012, as Technical Lead since 2014
+    commits: https://github.com/search?q=org%3AXubuntu+author%3Abluesabre&type=commits
+    screenshots:
+      - { src: projects/xubuntu/xubuntu-12-04-desktop.png, caption: "Xubuntu 12.04, featuring Xfce 4.8" }
+      - { src: projects/xubuntu/xubuntu-26-10-desktop.png, caption: "Xubuntu 26.10, featuring Xfce 4.20" }
+      - { src: projects/xubuntu/xubuntu-wiki.png, caption: The new Xubuntu Wiki }
+    items:
+      - year: 2026
+        title: Rebuilt the Xubuntu Wiki
+        description: Migrated the DokuWiki and Ubuntu Wiki pages into a Hugo-powered, Git-backed wiki, preserving 20 years of meeting logs and project decisions.
+        link: { label: Blog post, href: /blog/2026/11/26/rebuilding-the-xubuntu-wiki-preserving-20-years-of-history/ }
+      - year: 2024
+        title: New installer
+        description: Worked with the Canonical team and other Ubuntu flavors to incorporate the new Flutter-powered installer.
+        link: { label: "24.04 release", href: https://xubuntu.org/news/releases/24.04/2024-04-25-xubuntu-24-04-released/ }
+      - year: 2023
+        title: Launched Xubuntu Minimal
+        description: Introduced a slimmed-down Xubuntu installation alongside 23.04, with the core desktop and none of the extra applications.
+        link: { label: Visual tour, href: /blog/2023/03/04/xubuntu-minimal-visual-tour/ }
+      - year: 2022
+        title: Published release manifests
+        description: Started tracking the package manifest of every release and daily build, so changes between releases are easy to compare.
+        link: { label: xubuntu-manifest, href: https://github.com/Xubuntu/xubuntu-manifest }
+      - year: 2022
+        title: New user documentation
+        description: Helped deliver rewritten user docs for 22.04, the result of two years of work by eight contributors.
+        link: { label: Blog post, href: /blog/2022/04/05/the-road-to-new-xubuntu-docs/ }
+      - year: 2019
+        title: Switched to Xfce Screensaver
+        description: Replaced Light Locker with [Xfce Screensaver](#xfce-screensaver) as Xubuntu's screen saver and locker.
+      - year: 2015
+        title: Introduced Xfce Panel Switch
+        description: Shipped a new utility in 15.10 for backing up, sharing and switching panel layouts. It later joined Xfce as Xfce Panel Profiles.
+        link: { label: Blog post, href: /blog/2015/10/12/xfce-panel-switch-introduction/ }
+      - year: 2014
+        title: Became Technical Lead
+        description: Took on technical leadership of Xubuntu, starting with the 14.04 LTS release.
+        link: { label: "14.04 release", href: /blog/2014/04/15/14-features-of-xubuntu-14-04/ }
+      - year: 2013
+        title: Became an Ubuntu Member
+        description: Recognized for sustained contributions to Ubuntu and Xubuntu.
+        link: { label: Blog post, href: /blog/2013/12/20/officially-an-ubuntu-member/ }
+      - year: 2012
+        title: Joined Xubuntu
+        description: Began contributing to Xubuntu, starting with 12.04 LTS.
+        link: { label: "12.04 release", href: /blog/2012/04/26/xubuntu-12-04-released/ }
+
+- name: Xfce
+  icon: org.xfce.logo.png
+  role: Core Developer (Former)
+  description: >-
+    **Xfce** is a lightweight desktop environment for UNIX-like operating
+    systems.
+  homepage: https://xfce.org
+  git: https://gitlab.xfce.org
+  docs: https://docs.xfce.org
+  translations: https://www.transifex.com/xfce/
+  blog_tag: xfce
+  contributions:
+    summary: My contributions across Xfce, 2012–2020
+    commits: https://gitlab.xfce.org/bluesabre
+    screenshots:
+      - { src: projects/xfce/xfce-pulseaudio-plugin.png, caption: Xfce PulseAudio Plugin }
+      - { src: projects/xfce/xfce-panel-profiles.png, caption: Xfce Panel Profiles }
+      - { src: projects/xfce/xfce-hig-spacing.png, caption: "HIG-based spacing: before and after", alt: Sensors plugin preferences before and after the spacing improvements }
+    items:
+      - year: 2020
+        title: Consolidated MIME handling for Xfce 4.16
+        description: Moved exo's preferred-applications helpers into [Xfce Settings](#xfce-settings) as xfce4-mime-helper, and slimmed down [Exo](#exo).
+        link: { label: xfce4-settings 4.15.1, href: https://gitlab.xfce.org/xfce/xfce4-settings/-/tags/xfce4-settings-4.15.1 }
+      - year: 2019
+        title: Shipped Xfce 4.14
+        description: Released Exo and Xfce Settings for Xfce 4.14, the release that completed the move to GTK 3.
+        link: { label: xfce-4.14.0, href: https://gitlab.xfce.org/xfce/xfce4-settings/-/tags/xfce-4.14.0 }
+      - year: 2018
+        title: Created Xfce Screensaver
+        description: Ported MATE Screensaver to Xfce as a screen saver and locker with simple, sane, secure defaults.
+        link: { label: Project, href: "#xfce-screensaver" }
+      - year: 2018
+        title: Consistent dialog layouts across Xfce
+        description: Updated the preference dialogs of many Xfce core apps, panel plugins and Thunar plugins with consistent spacing and alignment, based on the [GNOME 2 HIG](https://bluesabre.github.io/gnome-2-hig-book/) window layout guidelines.
+        link: { label: Blog post, href: /blog/2018/09/07/xubuntu-development-update-september-2018/ }
+      - year: 2018
+        title: Brought Catfish and Panel Profiles into Xfce
+        description: "[Catfish](#catfish) and Xfce Panel Switch (renamed Xfce Panel Profiles) both became official Xfce projects."
+        link: { label: Blog post, href: /blog/2018/07/28/xfce4-panel-profiles-formerly-xfpanel-switch-1-0-8-released/ }
+      - year: 2017
+        title: Maintained the Xfce PulseAudio Plugin
+        description: Added multimedia keys, MPRIS player controls and playlists, and device switching through the 0.3 and 0.4 series.
+        link: { label: "0.4.1 release", href: /blog/2018/04/21/xfce-pulseaudio-plugin-0-4-0-and-0-4-1-released/ }
+      - year: 2016
+        title: Started the GTK 3 port of Xfce Settings
+        description: Released Xfce Settings 4.13.0, the first GTK 3 version of the settings dialogs.
+        link: { label: Blog post, href: /blog/2016/11/09/xfce-settings-4-13-0-released/ }
+      - year: 2015
+        title: Helped release Xfce 4.12
+        description: Released Xfce Settings 4.12.0 and the Exo 0.10 series during the 4.12 cycle.
+        link: { label: Blog post, href: /blog/2015/02/21/xfce-4-12-one-week-away/ }
+      - year: 2012
+        title: Took over Parole Media Player
+        description: Began maintaining [Parole](#parole-media-player), Xfce's media player, with the 0.3.0 release.
+
+- name: elementary OS
+  icon: io.elementary.logo.png
+  icon_alt: elementary
+  role: Contributor (Former)
+  description: >-
+    **elementary OS** is a thoughtfully designed, privacy-respecting Linux
+    desktop.
+  homepage: https://elementary.io
+  git: https://github.com/elementary
+  docs: https://docs.elementary.io
+  translations: https://l10n.elementary.io
+  blog_tag: elementary
+  contributions:
+    summary: My contributions to elementary OS 6 "Odin", 2021–2022
+    commits: https://github.com/search?q=org%3Aelementary+author%3Abluesabre&type=commits
+    screenshots:
+      - { src: projects/elementary-os/elementary-sound-indicator.png, caption: Sound indicator device selectors }
+      - { src: projects/elementary-os/elementary-notifications.png, caption: Notification images }
+    items:
+      - year: 2022
+        title: Published Darkbar 1.0.1 on AppCenter
+        description: "[Darkbar](#darkbar), my first elementary app, adopted the FreeDesktop.org dark style preference."
+        link: { label: Blog post, href: /blog/2022/06/22/darkbar-101-released/ }
+      - year: 2021
+        title: Images in notifications
+        description: Added image-data support to the notification server and the notifications indicator.
+        link: { label: "notifications#123", href: https://github.com/elementary/notifications/pull/123 }
+      - year: 2021
+        title: Notification actions and icons
+        description: Continued work on notification actions and handled icons given as URIs, improving FreeDesktop.org spec compliance.
+        link: { label: "notifications#125", href: https://github.com/elementary/notifications/pull/125 }
+      - year: 2021
+        title: Remembered audio devices
+        description: The sound indicator now remembers previously selected devices, so switching setups is easier.
+        link: { label: "panel-sound#192", href: https://github.com/elementary/panel-sound/pull/192 }
+      - year: 2021
+        title: Input and output device selectors
+        description: Added device selection to the sound indicator, and hid stopped temporary media players.
+        link: { label: "panel-sound#187", href: https://github.com/elementary/panel-sound/pull/187 }
+      - year: 2021
+        title: Tabular numbers in Files
+        description: Stopped the file transfer dialog from jittering as numbers change.
+        link: { label: "files#1612", href: https://github.com/elementary/files/pull/1612 }
+      - year: 2021
+        title: Started contributing to elementary
+        description: Began working on elementary OS 6, drawn by its focus on design, user experience and community.
+        link: { label: Blog post, href: /blog/2021/02/28/and-now-for-something-completely-different/ }
+
+- name: Debian & Ubuntu
+  icon: package-x-generic.png
+  icon_alt: Package
+  role: Package Maintainer
+  description: >-
+    I package Xfce, Xubuntu and my own apps for **Ubuntu**, where I can upload
+    Xubuntu's packages, and for **Debian**, where I maintain the packaging in
+    Salsa and work with sponsors to upload it.
+  git: https://salsa.debian.org/bluesabre-guest
+  contributions:
+    summary: 277 Ubuntu uploads across 61 packages, and Debian packaging for 7, 2013–present  # TODO update counts
+    commits: https://salsa.debian.org/bluesabre-guest
+    items:
+      - year: 2026
+        title: Still packaging every Xubuntu release
+        description: Uploaded the Xubuntu metapackages, artwork, default settings and themes for Ubuntu 26.04 LTS and later.
+        link: { label: Launchpad uploads, href: https://launchpad.net/~bluesabre/+uploaded-packages }
+      - year: 2022
+        title: elementary-xfce in Debian
+        description: >-
+          Became an Uploader for [elementary-xfce](#elementary-xfce), keeping Debian's
+          package close to upstream releases.
+        link: { label: Salsa, href: https://salsa.debian.org/xfce-extras-team/elementary-xfce }
+      - year: 2021
+        title: Greybird in Debian
+        description: Became an Uploader for the Greybird theme in Debian, after years of maintaining its packaging in Salsa.
+        link: { label: Salsa, href: https://salsa.debian.org/desktop-themes-team/greybird-gtk-theme }
+      - year: 2014–2025
+        title: Fixes for stable Ubuntu releases
+        description: >-
+          Shipped stable release updates to Ubuntu 14.04, 16.04, 18.04, 20.04 and 24.04 LTS
+          for Thunar, Exo, Xfwm4, Xfce Panel, Xfce Settings, Xfce Terminal, LightDM GTK Greeter,
+          MenuLibre, Mugshot and the weather plugin.
+        link: { label: Launchpad uploads, href: https://launchpad.net/~bluesabre/+uploaded-packages }
+      - year: 2015
+        title: Busiest year
+        description: 60 uploads to Ubuntu in a single year, as Xubuntu moved to Xfce 4.12.  # TODO verify
+      - year: 2014
+        title: Upload rights for Xubuntu
+        description: >-
+          Joined xubuntu-uploaders, able to upload Xubuntu's packages to Ubuntu directly. I've
+          also synced 38 packages, including Xfce's core libraries, from Debian into Ubuntu.
+      - year: 2014
+        title: My apps in Debian
+        description: >-
+          Brought [Catfish](#catfish), [MenuLibre](#menulibre) and [Mugshot](#mugshot) into
+          Debian through the Debian Python Team. I still maintain their packaging.
+        link: { label: Salsa, href: https://salsa.debian.org/python-team/packages/catfish }
+      - year: 2013
+        title: Ubuntu Member and first uploads
+        description: Became an Ubuntu Member and made my first uploads to Ubuntu, for Thunar and Catfish in Ubuntu 13.10.
+
+- name: AppStream Screenshots
+  icon: image-x-generic.png
+  icon_alt: Screenshots
+  role: Creator
+  description: >-
+    **appstream.seand.xyz** hosts the screenshots and metadata that software
+    centers show for Catfish, MenuLibre, Mugshot, Parole, Xfce Panel Profiles
+    and SGT Puzzles Collection.
+  homepage: https://appstream.seand.xyz/
+  git: https://github.com/bluesabre/screenshots
+  contributions:
+    summary: My contributions as creator, 2014–present
+    commits: https://github.com/bluesabre/screenshots/commits/master?author=bluesabre
+    screenshots:
+      - { src: projects/appstream-screenshots/appstream-home.png, caption: The app catalog }
+      - { src: projects/appstream-screenshots/appstream-catfish.png, caption: Catfish's screenshots and metadata }
+    items:
+      - year: 2026
+        title: Rebuilt as appstream.seand.xyz
+        description: >-
+          Moved from Jekyll to Hugo on Cloudflare Pages, with a page for each app named
+          after its AppStream ID. Redirects keep every screenshot URL that apps have
+          already published working.
+        link: { label: Site, href: https://appstream.seand.xyz/ }
+      - year: 2022
+        title: Browsable screenshots
+        description: Turned the repository into a browsable site at screenshots.bluesabre.org.
+      - year: 2014
+        title: One home for app screenshots
+        description: >-
+          Created a single place to host the screenshots that AppData files point to, so
+          they appear in GNOME Software and other software centers. The Xfce releases of
+          Catfish and Parole use it, as do downstream forks.
+        link: { label: GitHub, href: https://github.com/bluesabre/screenshots }
 
 - name: Catfish
   icon: org.xfce.catfish.png
@@ -24,6 +293,50 @@
   docs: https://docs.xfce.org/apps/catfish/start
   translations: https://www.transifex.com/xfce/xfce-apps/
   blog_tag: catfish-file-search
+  contributions:
+    summary: My contributions as maintainer, 2012–2022
+    commits: https://gitlab.xfce.org/apps/catfish/-/commits/master?author=Sean%20Davis
+    screenshots:
+      - { src: projects/catfish/catfish-graphical-search.png, caption: Search results }
+      - { src: projects/catfish/catfish-window-layout-preferences.png, caption: Window layout preferences }
+      - { src: projects/catfish/catfish-refresh-database.png, caption: Refreshing the search database }
+    items:
+      - year: 2022
+        title: '"Open with" and sorting options'
+        description: Added an "Open with" dialog, a default sort option, Ctrl+A, and binary or decimal file sizes (4.16.4).
+        link: { label: catfish-4.16.4, href: https://gitlab.xfce.org/apps/catfish/-/tags/catfish-4.16.4 }
+      - year: 2021
+        title: Search inside compressed files and PDFs
+        description: Added compressed-file and PDF content search, persistent content-search and thumbnail settings, and fixed loading on Wayland (4.16.1).
+        link: { label: catfish-4.16.1, href: https://gitlab.xfce.org/apps/catfish/-/tags/catfish-4.16.1 }
+      - year: 2020
+        title: Wayland support
+        description: Catfish 1.4.12 added support for Wayland and GNOME Shell.
+        link: { label: Blog post, href: /blog/2020/01/01/catfish-1-4-12-released/ }
+      - year: 2019
+        title: New preferences dialog
+        description: Added settings for the window layout, hidden files, the sidebar and excluded directories (1.4.10).
+        link: { label: Blog post, href: /blog/2019/09/13/catfish-1-4-10-released/ }
+      - year: 2018
+        title: Catfish joins Xfce
+        description: Moved Catfish into the Xfce project and upgraded its thumbnailer to the FreeDesktop.org thumbnail spec (1.4.6).
+        link: { label: Blog post, href: /blog/2018/07/15/catfish-1-4-6-released-now-an-xfce-project/ }
+      - year: 2015
+        title: Refreshed interface
+        description: Replaced the toolbar with a header bar and custom dialogs with popovers, and sped up search (1.3.0).
+        link: { label: Blog post, href: /blog/2015/08/19/catfish-1-3-0-released/ }
+      - year: 2014
+        title: Catfish 1.0
+        description: Refreshed the interface to match modern GNOME apps and fixed four CVEs.
+        link: { label: Blog post, href: /blog/2014/04/14/catfish-1-0-2-released/ }
+      - year: 2013
+        title: Rewrote Catfish from scratch
+        description: Catfish 0.6 replaced find with os.walk and added drag and drop, multi-file operations and easier translations.
+        link: { label: Blog post, href: /blog/2013/02/19/catfish-0-6-features-translations/ }
+      - year: 2012
+        title: Ported to GTK 3
+        description: My first release as maintainer, with a minimal new interface and Zeitgeist search suggestions (0.4.0).
+        link: { label: catfish-0.4.0, href: https://gitlab.xfce.org/apps/catfish/-/tags/catfish-0.4.0 }
 
 - name: Darkbar
   icon: com.github.bluesabre.darkbar.png
@@ -35,6 +348,97 @@
   git: https://github.com/bluesabre/darkbar
   translations: https://www.transifex.com/bluesabreorg/darkbar
   blog_tag: darkbar
+  contributions:
+    summary: My contributions as creator, 2021–2022
+    commits: https://github.com/bluesabre/darkbar/commits/main?author=bluesabre
+    screenshots:
+      - { src: projects/darkbar/darkbar.png, caption: Preferences }
+      - { src: projects/darkbar/darkbar-gimp-dark.png, caption: Darkbar with GIMP }
+    items:
+      - year: 2022
+        title: Darkbar 1.0.1
+        description: Adopted the FreeDesktop.org dark style preference and improved Flatpak support.
+        link: { label: Blog post, href: /blog/2022/06/22/darkbar-101-released/ }
+      - year: 2022
+        title: Darkbar 1.0.0
+        description: First stable release.
+        link: { label: "1.0.0", href: https://github.com/bluesabre/darkbar/releases/tag/1.0.0 }
+      - year: 2021
+        title: Published on elementary AppCenter
+        description: Moved to the elementary 6 runtime and renamed the app ID to meet AppCenter requirements (0.1.1).
+        link: { label: "0.1.1", href: https://github.com/bluesabre/darkbar/releases/tag/0.1.1 }
+      - year: 2021
+        title: Created Darkbar
+        description: Built a background service that applies your light or dark preference to the title bars of X11 apps like GIMP and VS Code.
+        link: { label: Blog post, href: /blog/2021/07/18/busy-summer-elementary-update/ }
+
+- name: davincibox
+  icon: io.github.zelikos.davincibox.png
+  role: Original Concept
+  description: >-
+    **davincibox** runs DaVinci Resolve on immutable Linux systems like
+    Fedora Atomic and Universal Blue. Its container and setup scripts
+    are based on my GitHub Gist.
+  git: https://github.com/zelikos/davincibox
+  contributions:
+    summary: The research behind davincibox, 2023
+    items:
+      - year: 2023
+        title: Credited as davincibox's foundation
+        description: >-
+          [zelikos](https://github.com/zelikos) started davincibox from the
+          information in my Gist. The project credits it in the README's opening
+          paragraph and Credits section, and has since passed 1,000 stars on GitHub.
+        link: { label: Credits, href: "https://github.com/zelikos/davincibox#credits" }
+      - year: 2023
+        title: Installing DaVinci Resolve in a Fedora toolbox
+        description: >-
+          Published a Gist with every dependency and step needed to install and run
+          DaVinci Resolve in a Fedora 37 toolbox container.
+        link: { label: Gist, href: https://gist.github.com/bluesabre/8814afece711b0ca49de34c41e50b296 }
+
+- name: elementary-xfce
+  icon: org.shimmerproject.elementary-xfce.png
+  role: Contributor
+  description: >-
+    **elementary-xfce** is the elementary icon theme, extended and maintained
+    for Xfce. It's the default icon theme in Xubuntu.
+  git: https://github.com/shimmerproject/elementary-xfce
+  contributions:
+    summary: My contributions, 2012–2023
+    commits: https://github.com/shimmerproject/elementary-xfce/commits/master?author=bluesabre
+    screenshots:
+      - { src: projects/elementary-xfce/elementary-xfce.png, caption: Icons from elementary-xfce 0.20 }
+    items:
+      - year: 2021
+        title: Xfce 4.16 icon names
+        description: Added symbolic links for the icon names Xfce 4.16 introduced, plus missing 32px icons.
+        link: { label: "#221", href: https://github.com/shimmerproject/elementary-xfce/pull/221 }
+      - year: 2020
+        title: Cleaned up the whole theme
+        description: Removed unused data from every SVG, renamed fake SVGs to PNGs, and fixed dangling symlinks and Inkscape warnings.
+        link: { label: Commit, href: https://github.com/shimmerproject/elementary-xfce/commit/73641863059dab398130aa6632edbfad4e9ef10e }
+      - year: 2018
+        title: A real build system
+        description: >-
+          Helped add Makefiles that render the PNG sizes from SVG and optimize them with optipng,
+          which let Xubuntu package the theme on its own instead of inside xubuntu-artwork.
+        link: { label: Blog post, href: /blog/2018/08/01/xubuntu-development-update-august-2018/ }
+      - year: 2015–2018
+        title: Support for more apps
+        description: Added and linked icons for apps such as Pithos, Geary, GNOME Calendar, Atom, Spotify and the MATE apps.
+      - year: 2015
+        title: Brought elementary to LibreOffice
+        description: >-
+          With Simon Steinbeiß, created an elementary icon theme for LibreOffice, packaged it,
+          and relicensed it to GPL-3+ to match the upstream theme. Xubuntu 15.10 shipped it,
+          LibreOffice adopted it in 5.1, and it's still one of LibreOffice's bundled icon themes.
+        link: { label: LibreOffice source, href: https://git.libreoffice.org/core/+/refs/heads/master/icon-themes/elementary_svg/ }
+      - year: 2012
+        title: Filled in the missing icons
+        description: >-
+          Joined the project and filled in missing app and action icons at every size,
+          plus new icons for Onboard, Caffeine, Pithos and Catfish.
 
 - name: Exo
   icon: org.xfce.logo.png
@@ -47,6 +451,110 @@
   docs: https://docs.xfce.org/xfce/exo/start
   translations: https://www.transifex.com/xfce/exo/
   blog_tag: exo
+  contributions:
+    summary: My contributions as release maintainer, 2015–2020
+    commits: https://gitlab.xfce.org/xfce/exo/-/commits/master?author=Sean%20Davis
+    items:
+      - year: 2020
+        title: Slimmed down Exo for Xfce 4.16
+        description: Removed deprecated widgets and binaries, and moved the preferred-applications helpers into Xfce Settings (4.15.1).
+        link: { label: exo-4.15.1, href: https://gitlab.xfce.org/xfce/exo/-/tags/exo-4.15.1 }
+      - year: 2019
+        title: Exo 0.12 for Xfce 4.14
+        description: Synchronized default applications with GIO, adopted the shared thumbnails directory, and fixed icon view regressions.
+        link: { label: "0.12.6 release", href: /blog/2019/06/13/exo-0-12-6-released/ }
+      - year: 2018
+        title: Exo 0.12.0
+        description: The first stable release with full GTK 2 and GTK 3 support.
+        link: { label: Blog post, href: /blog/2018/02/14/exo-0-12-0-stable-release/ }
+      - year: 2017
+        title: Completed GTK 3 support
+        description: Added new GTK extensions and helpers for Brave, Chrome, Vivaldi and Terminator through the 0.11 series.
+        link: { label: "0.11.4 release", href: /blog/2017/07/12/development-release-exo-0-11-4/ }
+      - year: 2015
+        title: Exo 0.10 maintenance
+        description: Released the 0.10.3–0.10.7 bug-fix series, fixing helpers, URI escaping and the mimeapps.list location.
+        link: { label: exo-0.10.3, href: https://gitlab.xfce.org/xfce/exo/-/tags/exo-0.10.3 }
+
+- name: GNOME 2 HIG Book
+  icon: accessories-dictionary.png
+  icon_alt: Book
+  role: Archivist
+  description: >-
+    An archive of the **GNOME Human Interface Guidelines 2.2.1**, from the
+    GNOME 2.32 HIG Book. It's still a practical reference for laying out GTK
+    dialogs.
+  homepage: https://bluesabre.github.io/gnome-2-hig-book/
+  git: https://github.com/bluesabre/gnome-2-hig-book
+  contributions:
+    summary: My contributions as archivist, 2022–present
+    commits: https://github.com/bluesabre/gnome-2-hig-book/commits/main?author=bluesabre
+    screenshots:
+      - { src: projects/gnome-2-hig-book/hig-book-home.png, caption: The table of contents }
+      - { src: projects/gnome-2-hig-book/hig-book-page.png, caption: "Window Layout, the guidelines behind Xfce's 2018 dialog updates" }
+    items:
+      - year: 2026
+        title: Rebuilt with Hugo
+        description: >-
+          Converted the book's 92 pages to Markdown and restyled them for light and dark
+          themes, keeping the original text and every page URL. Added a sitemap so search
+          engines can find it.
+        link: { label: Read the book, href: https://bluesabre.github.io/gnome-2-hig-book/ }
+      - year: 2022
+        title: Preserved the book
+        description: >-
+          Restored the HIG Book from a 2015 Internet Archive copy, keeping the original
+          HTML unchanged in the repository for reference.
+        link: { label: GitHub, href: https://github.com/bluesabre/gnome-2-hig-book }
+      - year: 2018
+        title: Put it to work in Xfce
+        description: Used its window layout guidelines to give Xfce's dialogs consistent spacing and alignment.
+        link: { label: Xfce, href: "#xfce" }
+
+- name: Light Locker
+  icon: org.the-cavalry.light-locker.png
+  role: Contributor
+  description: >-
+    **Light Locker** is a simple session locker that uses LightDM to lock the
+    screen. It was Xubuntu's screen locker from 14.04 onward.
+  git: https://github.com/the-cavalry/light-locker
+  contributions:
+    summary: My contributions to Light Locker, and as maintainer of Light Locker Settings, 2014–2015
+    commits: https://github.com/the-cavalry/light-locker/commits/master?author=bluesabre
+    screenshots:
+      - { src: projects/light-locker/light-locker-settings.png, caption: Light Locker Settings in Xubuntu 14.04 }
+    items:
+      - year: 2015
+        title: Light Locker Settings 1.5.0
+        description: Added support for Light Locker 1.5.1 with GSettings enabled, the configuration I'd added to Light Locker the year before.
+        link: { label: "1.5.0", href: https://launchpad.net/light-locker-settings/1.5/1.5.0 }
+      - year: 2014
+        title: Settings that apply on the fly
+        description: >-
+          Added a GSettings-backed configuration (LightLockerConf), so Light Locker
+          picks up changes without a restart and still runs where the schema isn't installed.
+        link: { label: Commits, href: https://github.com/the-cavalry/light-locker/commits/master?author=bluesabre }
+      - year: 2014
+        title: Working with Xfce Power Manager
+        description: >-
+          Light Locker Settings learned to share screensaver and lock-on-suspend settings with
+          Xfce Session and Xfce Power Manager, and to step aside for Power Manager 1.3 and
+          later (1.2.1–1.4.2).
+        link: { label: Blog post, href: /blog/2014/10/23/xubuntu-14-10-utopic-unicorn/ }
+      - year: 2014
+        title: Maintained Light Locker Settings
+        description: >-
+          Maintained the settings app Thomas Molloy wrote, released every version from 1.0.0 to 1.5.0,
+          and packaged each one for Ubuntu. 1.0.1 applied changes without restarting the
+          session; 1.2.0 added late locking and optional locking on suspend.
+        link: { label: Launchpad, href: https://launchpad.net/light-locker-settings }
+      - year: 2014
+        title: Light Locker Settings in Xubuntu 14.04
+        description: Xubuntu replaced XScreenSaver with Light Locker and shipped Light Locker Settings to make it easy to configure.
+        link: { label: Blog post, href: /blog/2014/04/15/14-features-of-xubuntu-14-04/ }
+      - year: 2014
+        title: Single-instance checks
+        description: Made Light Locker detect an instance that's already running and exit with an error.
 
 - name: LightDM GTK Greeter
   icon: org.xubuntu.lightdm-gtk-greeter.png
@@ -59,6 +567,37 @@
   docs: https://github.com/Xubuntu/lightdm-gtk-greeter/wiki
   translations: https://www.transifex.com/xubuntu/lightdm-gtk-greeter/
   blog_tag: lightdm-gtk-greeter
+  contributions:
+    summary: My contributions as maintainer, 2013–present
+    commits: https://github.com/Xubuntu/lightdm-gtk-greeter/commits/master?author=bluesabre
+    screenshots:
+      - { src: projects/lightdm-gtk-greeter/lightdm-gtk-greeter-greybird-theme.png, caption: Greybird theme }
+      - { src: projects/lightdm-gtk-greeter/lightdm-gtk-greeter-arc-dark-theme.png, caption: Arc Dark theme }
+    items:
+      - year: 2024
+        title: LightDM GTK Greeter 2.0.9
+        description: Added default-session, highlight-logged-user, keyboard-layouts and round-user-image options, and dropped "GTK+" from the name.
+        link: { label: "2.0.9", href: https://github.com/Xubuntu/lightdm-gtk-greeter/releases/tag/lightdm-gtk-greeter-2.0.9 }
+      - year: 2018
+        title: Accessibility and cursor themes
+        description: Fixed at-spi accessibility on systemd and non-systemd systems, fixed a years-old multi-monitor flicker, and added cursor theme options (2.0.4).
+        link: { label: Blog post, href: /blog/2018/03/03/lightdm-gtk-greeter-2-0-4-released/ }
+      - year: 2015
+        title: LightDM GTK Greeter 2.0
+        description: Introduced a one-window layout for easier theming, background crossfades and lightdm-gtk-greeter.conf.d support.
+        link: { label: "2.0.1 release", href: /blog/2015/05/20/lightdm-gtk-greeter-2-0-1-and-settings-1-2-0-releases/ }
+      - year: 2014
+        title: LightDM GTK Greeter 1.8
+        description: Added keyboard shortcuts, a customizable panel, session badges, multi-PAM message support and a sample theme CSS.
+        link: { label: "1.8.4 release", href: /blog/2014/04/13/lightdm-gtk-greeter-1-8-4-released/ }
+      - year: 2013
+        title: Accessibility and lock screen improvements
+        description: Embedded the Onboard keyboard, added accessibility hotkeys and configurable window positions (1.7.0).
+        link: { label: Blog post, href: /blog/2013/12/28/lightdm-gtk-greeter-1-7-0-released/ }
+      - year: 2013
+        title: Became maintainer
+        description: Released 1.6.0 with refreshed attention to detail and accessibility.
+        link: { label: Blog post, href: /blog/2013/06/03/lightdm-gtk-greeter-1-6-0-released/ }
 
 - name: LightDM GTK Greeter Settings
   icon: org.xubuntu.lightdm-gtk-greeter-settings.png
@@ -69,6 +608,24 @@
   git: https://github.com/Xubuntu/lightdm-gtk-greeter-settings
   docs: https://github.com/Xubuntu/lightdm-gtk-greeter-settings/wiki
   translations: https://www.transifex.com/xubuntu/lightdm-gtk-greeter-settings/
+  contributions:
+    summary: My contributions, 2014–present
+    commits: https://github.com/Xubuntu/lightdm-gtk-greeter-settings/commits/master?author=bluesabre
+    screenshots:
+      - { src: projects/lightdm-gtk-greeter-settings/lightdm-gtk-greeter-settings.png, caption: Greeter settings }
+    items:
+      - year: 2024
+        title: LightDM GTK Greeter Settings 1.2.3
+        description: Dropped "GTK+" from the name and synced issues from Launchpad.
+        link: { label: "1.2.3", href: https://github.com/Xubuntu/lightdm-gtk-greeter-settings/releases/tag/lightdm-gtk-greeter-settings-1.2.3 }
+      - year: 2017
+        title: GTK 3 theme support
+        description: Recognized gtk-3.* theme directories and fixed pkexec on more systems (1.2.2).
+        link: { label: "1.2.2", href: https://github.com/Xubuntu/lightdm-gtk-greeter-settings/releases/tag/lightdm-gtk-greeter-settings-1.2.2 }
+      - year: 2015
+        title: Multihead configuration
+        description: Released 1.2.0 with a new multihead dialog and support for multiple configuration files.
+        link: { label: Blog post, href: /blog/2015/05/20/lightdm-gtk-greeter-2-0-1-and-settings-1-2-0-releases/ }
 
 - name: MenuLibre
   icon: org.bluesabre.menulibre.png
@@ -80,6 +637,49 @@
   docs: https://github.com/bluesabre/menulibre/wiki
   translations: https://www.transifex.com/bluesabreorg/menulibre/
   blog_tag: menulibre
+  contributions:
+    summary: My contributions as creator, 2012–present
+    commits: https://github.com/bluesabre/menulibre/commits/master?author=bluesabre
+    screenshots:
+      - { src: projects/menulibre/menulibre-action-editor.png, caption: Desktop actions }
+      - { src: projects/menulibre/menulibre-xfce-integration.png, caption: Xfce integration }
+    items:
+      - year: 2024
+        title: MenuLibre 2.4.0
+        description: Full MATE and Unity support, admin:// file access, the new Exec Editor, and help dialogs in place of long tooltips.
+        link: { label: "2.4.0", href: https://github.com/bluesabre/menulibre/releases/tag/menulibre-2.4.0 }
+      - year: 2023
+        title: Native GTK code
+        description: Replaced all Glade and GtkBuilder usage with native Python and GTK code to ease porting to newer toolkits (2.3.2).
+        link: { label: Blog post, href: /blog/2023/08/22/menulibre-2-3-2-released/ }
+      - year: 2023
+        title: Exec Editor
+        description: Added a dialog for building launcher commands without worrying about escaping or field codes (2.3.1).
+        link: { label: Blog post, href: /blog/2023/05/01/menulibre-2-3-1-released/ }
+      - year: 2021
+        title: Diagnostics and modern desktop keys
+        description: Added diagnostics for failed menu loading and support for PrefersNonDefaultGPU and GNOME-specific keys (2.2.2).
+        link: { label: Blog post, href: /blog/2021/09/26/menulibre-2-2-2-release/ }
+      - year: 2018
+        title: Support for every major desktop
+        description: MenuLibre 2.2.0 supported Budgie, Cinnamon, EDE, KDE Plasma, LXQt, MATE and Pantheon.
+        link: { label: Blog post, href: /blog/2018/04/22/menulibre-2-2-0-released/ }
+      - year: 2018
+        title: Test launchers and parsing errors
+        description: Added buttons to test launchers and sort menus, and a log of invalid desktop files (2.1.4).
+        link: { label: Blog post, href: /blog/2018/01/18/menulibre-2-1-4-released/ }
+      - year: 2015
+        title: Modern interface
+        description: MenuLibre 2.1.0 introduced a refreshed UI and updated artwork.
+        link: { label: Blog post, href: /blog/2015/08/20/menulibre-2-0-7-and-2-1-0-released/ }
+      - year: 2014
+        title: Rewritten as MenuLibre 2.0
+        description: Rebuilt from the ground up for full compliance with the FreeDesktop.org desktop entry and menu specifications.
+        link: { label: Blog post, href: /blog/2014/01/22/menulibre-2-0-released-trusty-ppa-available/ }
+      - year: 2012
+        title: Created for the Ubuntu App Showdown
+        description: Wrote MenuLibre as my entry in the 2012 Ubuntu App Showdown.
+        link: { label: Final results, href: /blog/2012/09/19/ubuntu-app-showdown-final-results/ }
 
 - name: Mugshot
   icon: org.bluesabre.mugshot.png
@@ -92,6 +692,36 @@
   docs: https://github.com/bluesabre/mugshot/wiki
   translations: https://www.transifex.com/bluesabreorg/mugshot/
   blog_tag: mugshot
+  contributions:
+    summary: My contributions as creator, 2013–present
+    commits: https://github.com/bluesabre/mugshot/commits/master?author=bluesabre
+    screenshots:
+      - { src: projects/mugshot/mugshot.png, caption: User details }
+    items:
+      - year: 2020
+        title: Mugshot 0.4.3
+        description: Ported D-Bus usage to GDBus, switched to reverse-DNS IDs and added Python 3.9 support.
+        link: { label: "0.4.3", href: https://github.com/bluesabre/mugshot/releases/tag/mugshot-0.4.3 }
+      - year: 2019
+        title: Moved to GitHub
+        description: Moved development, releases and bug reports from Launchpad to GitHub.
+        link: { label: Blog post, href: /blog/2019/06/02/mugshot-has-moved-to-github/ }
+      - year: 2018
+        title: Camera support restored
+        description: Mugshot 0.4.0 brought full camera support for recent GTK releases.
+        link: { label: Blog post, href: /blog/2018/04/22/mugshot-0-4-0-released/ }
+      - year: 2015
+        title: Camera powered by Cheese
+        description: Rebuilt the camera dialog on Cheese and Clutter as GTK and GStreamer evolved (0.3.0).
+        link: { label: Blog post, href: /blog/2015/10/14/catching-up-with-mugshot-0-3-0/ }
+      - year: 2014
+        title: Mugshot 0.2
+        description: Added AccountsService integration, sudo-aware editing and LDAP fixes.
+        link: { label: "0.2.3 release", href: /blog/2014/04/14/mugshot-0-2-3-released/ }
+      - year: 2013
+        title: Created Mugshot
+        description: A lightweight way to set your profile photo and user details on Xfce and other desktops.
+        link: { label: Blog post, href: /blog/2013/07/27/mugshot-quick-and-easy-user-config/ }
 
 - name: Parole Media Player
   icon: org.xfce.parole.png
@@ -103,6 +733,38 @@
   docs: https://docs.xfce.org/apps/parole/start
   translations: https://www.transifex.com/xfce/xfce-apps/
   blog_tag: parole-media-player
+  contributions:
+    summary: My contributions as maintainer, 2012–2021
+    commits: https://gitlab.xfce.org/apps/parole/-/commits/master?author=Sean%20Davis
+    screenshots:
+      - { src: projects/parole-media-player/parole-playlist.png, caption: Playlist popover }
+      - { src: projects/parole-media-player/parole-keyboard-shortcuts.png, caption: Keyboard shortcuts }
+      - { src: projects/parole-media-player/parole-mini-mode.png, caption: Mini mode }
+    items:
+      - year: 2020
+        title: Playlist popover
+        description: Turned the playlist into an in-window popover and made shuffle keep an accurate playback history (4.15.0).
+        link: { label: Blog post, href: /blog/2020/12/27/parole-media-player-4-15-0-released/ }
+      - year: 2018
+        title: Parole 1.0
+        description: Added an automatic video output option, ending the "Could not initialise Xv output" error for many users.
+        link: { label: Blog post, href: /blog/2018/03/04/parole-media-player-1-0-0-released/ }
+      - year: 2017
+        title: Mini mode and plugin docs
+        description: Added a mini mode and new playback icons (0.9.0), then a large code cleanup and full plugin documentation (0.9.2).
+        link: { label: "0.9.0 release", href: /blog/2017/02/11/parole-media-player-0-9-0-released/ }
+      - year: 2013
+        title: GTK 3 and GStreamer 1.0
+        description: Ported Parole to GTK 3 and GStreamer 1.0, with overlay controls and symbolic icons.
+        link: { label: "0.5.90 release", href: /blog/2013/10/19/parole-media-player-0-5-90/ }
+      - year: 2013
+        title: Parole 0.4 and 0.5
+        description: Fixed fullscreen controls, screensaver inhibition and subtitle freezes, and added new features.
+        link: { label: "0.4.0 release", href: /blog/2013/01/11/parole-0-4-0-available-testers-needed/ }
+      - year: 2012
+        title: Revived Parole
+        description: Moved to libxfce4ui and playbin2 and gave Parole a minimal new interface (0.3.0).
+        link: { label: "0.3.0", href: https://gitlab.xfce.org/apps/parole/-/tags/0.3.0 }
 
 - name: SGT Puzzles Collection
   icon: org.bluesabre.sgt-launcher.png
@@ -115,6 +777,29 @@
   docs: https://github.com/bluesabre/sgt-launcher/wiki
   translations: https://www.transifex.com/bluesabreorg/sgt-puzzles-collection/
   blog_tag: sgt-puzzles-collection
+  contributions:
+    summary: My contributions as creator, 2016–present
+    commits: https://github.com/bluesabre/sgt-launcher/commits/master?author=bluesabre
+    screenshots:
+      - { src: projects/sgt-puzzles-collection/sgt-puzzles-collection.png, caption: Game launcher }
+      - { src: projects/sgt-puzzles-collection/sgt-puzzles-collection-cube.png, caption: Playing Cube }
+    items:
+      - year: 2022
+        title: Mosaic
+        description: Added support for the new Mosaic puzzle (0.2.8).
+        link: { label: "0.2.8", href: https://github.com/bluesabre/sgt-launcher/releases/tag/sgt-launcher-0.2.8 }
+      - year: 2021
+        title: GNOME, Flatpak and Wayland support
+        description: Added a non-embedded mode for environments where games can't be embedded (0.2.7).
+        link: { label: "0.2.7", href: https://github.com/bluesabre/sgt-launcher/releases/tag/sgt-launcher-0.2.7 }
+      - year: 2020
+        title: Moved to GitHub and Transifex
+        description: Moved development from Launchpad and refreshed the codebase (0.2.5, 0.2.6).
+        link: { label: "0.2.5 release", href: /blog/2020/02/19/sgt-puzzles-collection-0-2-5-released/ }
+      - year: 2016
+        title: Created SGT Puzzles Collection
+        description: One launcher for all of Simon Tatham's puzzles, to reduce menu clutter.
+        link: { label: Blog post, href: /blog/2016/11/06/sgt-puzzles-collection-introduction/ }
 
 - name: Wonder Backup
   icon: org.bluesabre.wonderbackup.png
@@ -124,6 +809,23 @@
     powered by Python.
   homepage: /projects/wonderbackup/
   git: https://github.com/bluesabre/wonderbackup
+  contributions:
+    summary: My senior project at Berea College, 2010
+    commits: https://github.com/bluesabre/wonderbackup/commits/master?author=bluesabre
+    screenshots:
+      - { src: projects/wonder-backup/wonderbackup-win7.png, caption: Wonder Backup }
+    items:
+      - year: 2010
+        title: Wonder Backup 1.0 "Stable One"
+        description: Released a cross-platform backup tool for Windows, macOS and Linux, with incremental backups and error logging.
+        link: { label: GitHub, href: https://github.com/bluesabre/wonderbackup }
+      - year: 2010
+        title: Graphical interface
+        description: Completed the GUI, with checks against backing up into a source folder or an unwritable location.
+      - year: 2010
+        title: Design and command line
+        description: Designed the application, moved configuration to XML, and built OS-specific backup functions and the command-line interface.
+        link: { label: Project page, href: /projects/wonderbackup/ }
 
 - name: Xfce Screensaver
   icon: org.xfce.screensaver.png
@@ -135,6 +837,37 @@
   docs: https://docs.xfce.org/apps/screensaver/start
   translations: https://www.transifex.com/xfce/xfce-apps/
   blog_tag: xfce-screensaver
+  contributions:
+    summary: My contributions as creator, 2018–2021
+    commits: https://gitlab.xfce.org/apps/xfce4-screensaver/-/commits/master?author=Sean%20Davis
+    screenshots:
+      - { src: projects/xfce-screensaver/xfce-screensaver.png, caption: Lock screen }
+      - { src: projects/xfce-screensaver/xfce-screensaver-preferences.png, caption: Preferences }
+    items:
+      - year: 2021
+        title: Xfce Screensaver 4.16.0
+        description: Released alongside Xfce 4.16.
+        link: { label: xfce4-screensaver-4.16.0, href: https://gitlab.xfce.org/apps/xfce4-screensaver/-/tags/xfce4-screensaver-4.16.0 }
+      - year: 2020
+        title: Session integration
+        description: Answered D-Bus lock requests from xfce4-session and rebuilt windows when monitors change (0.1.9, 0.1.10).
+        link: { label: xfce4-screensaver-0.1.10, href: https://gitlab.xfce.org/apps/xfce4-screensaver/-/tags/xfce4-screensaver-0.1.10 }
+      - year: 2019
+        title: Per-screensaver configuration
+        description: Added a configuration tool for individual screensavers and on-screen keyboard support (0.1.7).
+        link: { label: Blog post, href: /blog/2019/08/06/xfce-screensaver-0-1-7-released/ }
+      - year: 2019
+        title: Lock on suspend, elogind and avatars
+        description: Locked on suspend (0.1.4), added elogind and AccountsService profile images, and removed over 2,700 lines of unused code (0.1.5).
+        link: { label: "0.1.5 release", href: /blog/2019/06/13/xfce-screensaver-0-1-5-released/ }
+      - year: 2018
+        title: Full preferences dialog
+        description: Exposed every setting in Preferences, honored xdg-screensaver, and made saving and locking separately toggleable (0.1.3).
+        link: { label: Blog post, href: /blog/2018/11/25/xfce-screensaver-0-1-3-released/ }
+      - year: 2018
+        title: Created Xfce Screensaver
+        description: Ported MATE Screensaver to Xfce, with per-monitor wallpapers and Xfconf-based settings (0.1.0).
+        link: { label: Blog post, href: /blog/2018/10/15/xfce-screensaver-0-1-0-released/ }
 
 - name: Xfce Settings
   icon: org.xfce.settings.png
@@ -146,3 +879,39 @@
   docs: https://docs.xfce.org/xfce/xfce4-settings/start
   translations: https://www.transifex.com/xfce/xfce4-settings/
   blog_tag: xfce-settings
+  contributions:
+    summary: My contributions, 2012–2022
+    commits: https://gitlab.xfce.org/xfce/xfce4-settings/-/commits/master?author=Sean%20Davis
+    screenshots:
+      - { src: projects/xfce-settings/xfce-settings-settings-manager.png, caption: Settings Manager }
+      - { src: projects/xfce-settings/xfce-settings-display-settings.png, caption: Display settings }
+      - { src: projects/xfce-settings/xfce-settings-appearance-settings.png, caption: Appearance settings }
+    items:
+      - year: 2022
+        title: Flatpak apps as default applications
+        description: Recognized Flatpak binaries and env-wrapped commands in the default applications helper.
+        link: { label: "#358", href: https://gitlab.xfce.org/xfce/xfce4-settings/-/issues/358 }
+      - year: 2020
+        title: xfce4-mime-helper
+        description: Moved Exo's preferred-applications helper and mail composer into Xfce Settings for Xfce 4.16.
+        link: { label: xfce4-settings-4.15.1, href: https://gitlab.xfce.org/xfce/xfce4-settings/-/tags/xfce4-settings-4.15.1 }
+      - year: 2019
+        title: Xfce 4.14 releases
+        description: Released the 4.13 development series and 4.14.0, and fixed redraw, search and embedded-dialog scrolling in the Settings Manager.
+        link: { label: "4.13.8 release", href: /blog/2019/08/07/xfce-settings-4-13-8-released/ }
+      - year: 2018
+        title: Polished every dialog
+        description: Applied consistent spacing, added scrolled areas and accessible labels, refreshed the Settings Editor, and made the MIME Type dialog pluggable.
+        link: { label: "4.13.4 release", href: /blog/2018/06/20/xfce-settings-4-12-4-and-4-13-4-released/ }
+      - year: 2018
+        title: Better multi-monitor support
+        description: Refreshed monitor vendor names from hwdata, detected eDP laptop panels, and visualized display states and overlaps (4.12.3, 4.13.2).
+        link: { label: Blog post, href: /blog/2018/04/21/xfce-settings-4-12-3-4-13-2-released/ }
+      - year: 2016
+        title: Ported to GTK 3
+        description: Released Xfce Settings 4.13.0, the first GTK 3 version.
+        link: { label: Blog post, href: /blog/2016/11/09/xfce-settings-4-13-0-released/ }
+      - year: 2015
+        title: Xfce Settings 4.12.0
+        description: Released the 4.11.4 and 4.12.0 versions, with libinput touchpad support and icon theme previews.
+        link: { label: xfce4-settings-4.12.0, href: https://gitlab.xfce.org/xfce/xfce4-settings/-/tags/xfce4-settings-4.12.0 }

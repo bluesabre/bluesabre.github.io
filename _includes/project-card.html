@@ -24,15 +24,23 @@ Fields are documented at the top of _data/projects.yml.
 <div class="project">
   <p><img src="{{ '/assets/img/' | append: p.icon | relative_url }}" alt="{{ p.icon_alt | default: p.name | escape }}" class="project-icon" /></p>
   <h2 id="{{ p.name | slugify }}">{{ p.name | escape }}</h2>
-  <p class="project-role">{{ p.role }}</p>
+  <div class="project-meta">
+    <span class="project-role">{{ p.role }}</span>
+    {%- if p.contributions %}
+    <button type="button" class="project-contrib-btn" data-contrib-open="contrib-{{ p.name | slugify }}" aria-haspopup="dialog" hidden>Contributions &rarr;</button>
+    {%- endif %}
+  </div>
   {{ p.description | markdownify }}
-  <p>
-    {%- if homepage %}<a href="{{ homepage | strip | escape }}">Homepage</a>{% else %}<del>Homepage</del>{% endif %}&emsp;
-    {% if p.git %}<a href="{{ p.git | escape }}">Git</a>{% else %}<del>Git</del>{% endif %}&emsp;
-    {% if p.docs %}<a href="{{ p.docs | escape }}">Documentation</a>{% else %}<del>Documentation</del>{% endif %}&emsp;
-    {% if p.translations %}<a href="{{ p.translations | escape }}">Translations</a>{% else %}<del>Translations</del>{% endif %}
-    {%- if blog %}&emsp;
-    <a href="{{ blog | strip | escape }}">Blog Posts</a>
-    {%- endif -%}
-  </p>
+  {%- comment %} Only the links this project has, joined by em spaces. {% endcomment -%}
+  {%- capture links -%}
+    {%- if homepage %}<a href="{{ homepage | strip | escape }}">Homepage</a>|{% endif -%}
+    {%- if p.git %}<a href="{{ p.git | escape }}">Git</a>|{% endif -%}
+    {%- if p.docs %}<a href="{{ p.docs | escape }}">Documentation</a>|{% endif -%}
+    {%- if p.translations %}<a href="{{ p.translations | escape }}">Translations</a>|{% endif -%}
+    {%- if blog %}<a href="{{ blog | strip | escape }}">Blog Posts</a>|{% endif -%}
+  {%- endcapture -%}
+  {%- assign links = links | split: "|" -%}
+  {%- if links.size > 0 %}
+  <p>{{ links | join: "&emsp;" }}</p>
+  {%- endif %}
 </div>
