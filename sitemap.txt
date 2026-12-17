@@ -1,0 +1,11 @@
+---
+# Plain-text sitemap: one URL per line. Lists the same pages as
+# sitemap-pages.xml; text sitemaps can't point at other sitemaps, so the
+# project pages' sitemaps stay in the sitemap.xml index only.
+layout: null
+sitemap: false
+---
+{%- for page in site.html_pages -%}
+{%- if page.redirect_to or page.sitemap == false -%}{% continue %}{%- endif -%}
+{{ page.url | absolute_url }}
+{% endfor -%}
