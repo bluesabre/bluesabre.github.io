@@ -1,0 +1,11 @@
+---
+# The same sitemap index as /sitemap.xml, served at /sitemap_alt.xml/ (built
+# as sitemap_alt.xml/index.html; GitHub Pages 301s /sitemap_alt.xml there).
+# Search Console fetched a trailing-slash sitemap URL where the plain one
+# stayed stuck on "Couldn't fetch". The body is still the XML; it's just
+# served as text/html.
+layout: null
+sitemap: false
+permalink: /sitemap_alt.xml/index.html
+---
+{% include sitemap-index.xml %}
