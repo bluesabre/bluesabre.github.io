@@ -1,9 +1,14 @@
 ---
 # Sitemap index for the whole host. Project pages served under
 # bluesabre.github.io/<repo>/ build their own sitemaps; list them in
-# _config.yml's sub_sitemaps so crawlers find them from here. The XML is in
-# _includes/sitemap-index.xml, shared with sitemap_alt.xml.
+# _config.yml's sub_sitemaps so crawlers find them from here.
 layout: null
 sitemap: false
 ---
-{% include sitemap-index.xml %}
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>{{ "/sitemap-pages.xml" | absolute_url | xml_escape }}</loc></sitemap>
+{%- for path in site.sub_sitemaps %}
+  <sitemap><loc>{{ path | absolute_url | xml_escape }}</loc></sitemap>
+{%- endfor %}
+</sitemapindex>
