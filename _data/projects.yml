@@ -150,7 +150,7 @@
         link: { label: Project, href: "#xfce-screensaver" }
       - year: 2018
         title: Consistent dialog layouts across Xfce
-        description: Updated the preference dialogs of many Xfce core apps, panel plugins and Thunar plugins with consistent spacing and alignment, based on the [GNOME 2 HIG](https://bluesabre.github.io/gnome-2-hig-book/) window layout guidelines.
+        description: Updated the preference dialogs of many Xfce core apps, panel plugins and Thunar plugins with consistent spacing and alignment, based on the GNOME 2 HIG [window layout guidelines](https://bluesabre.github.io/gnome-2-hig-book/design-window.html).
         link: { label: Blog post, href: /blog/2018/09/07/xubuntu-development-update-september-2018/ }
       - year: 2018
         title: Brought Catfish and Panel Profiles into Xfce
@@ -571,7 +571,7 @@
     - { lead: "Recovered the original guidelines", rest: "restored the book from archived content" }
     - { lead: "Modernized all 92 pages", rest: "introduced Hugo, Markdown, and light and dark themes" }
     - { lead: "Preserved historical integrity", rest: "retained original content and page URLs" }
-  homepage: https://bluesabre.github.io/gnome-2-hig-book/
+  homepage: https://bluesabre.github.io/gnome-2-hig-book/index.html
   git: https://github.com/bluesabre/gnome-2-hig-book
   contributions:
     summary: My contributions as archivist, 2022–present
@@ -586,7 +586,7 @@
           Converted the book's 92 pages to Markdown and restyled them for light and dark
           themes, keeping the original text and every page URL. Added a sitemap so search
           engines can find it.
-        link: { label: Read the book, href: https://bluesabre.github.io/gnome-2-hig-book/ }
+        link: { label: Read the book, href: https://bluesabre.github.io/gnome-2-hig-book/index.html }
       - year: 2022
         title: Preserved the book
         description: >-
