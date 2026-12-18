@@ -5,6 +5,12 @@
       <img class="logo-dark" src="{{ '/assets/img/logo-darkmode.png' | relative_url }}" alt="Sean Davis" width="160" height="38">
     </a>
 
+    {%- comment %} Opens _includes/search-modal.html. Hidden (but keeping its
+    space) until assets/js/search.js runs, since it does nothing without it. {% endcomment %}
+    <div class="navbar-actions">
+      <button type="button" class="search-button" aria-label="Search" aria-keyshortcuts="Control+K Meta+K" data-search-open hidden>{% include icons/search.svg %}</button>
+    </div>
+
     <input id="nav-toggle" type="checkbox" class="nav-toggle-input">
     <label for="nav-toggle" class="nav-toggle">
       <span class="sr-only">Toggle menu</span>

@@ -1,0 +1,18 @@
+---
+# OpenSearch description: lets browsers add this host as a site search
+# (Firefox: "Add search engine"; Chrome/Edge: site search in settings). It
+# opens the home page's search modal with ?s=, which covers the project cards
+# and the project sites in _config.yml's sub_search. Every page links to it,
+# the project sites' pages included, so the host has one search engine.
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/" xmlns:moz="http://www.mozilla.org/2006/browser/search/">
+  <ShortName>bluesabre.github.io</ShortName>
+  <Description>Sean Davis's open source projects and their docs</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="16" height="16" type="image/x-icon">{{ '/favicon.ico' | absolute_url }}</Image>
+  <Url type="text/html" method="get" template="{{ '/' | absolute_url }}?s={searchTerms}"/>
+  <moz:SearchForm>{{ '/' | absolute_url }}</moz:SearchForm>
+</OpenSearchDescription>

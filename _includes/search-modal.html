@@ -1,0 +1,40 @@
+{%- comment -%}
+The search modal of seand.xyz, as on the GNOME HIG book. assets/js/search.js
+runs it. It searches, in order:
+- the project cards of _data/projects.yml, from the JSON below;
+- each project site in _config.yml's sub_search, through that site's own
+  Pagefind index (<path>pagefind/pagefind.js), loaded when the modal opens;
+- seand.xyz, as its last item, with the usual UTM tags.
+A link with ?s=<words> opens it with that search.
+{%- endcomment -%}
+{%- capture seand %}{% include seand-url.html path="/" spot="search" %}{% endcapture -%}
+<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search" hidden
+  data-sites="{{ site.sub_search | jsonify | escape }}"
+  data-seand="{{ seand | strip | escape }}">
+  <div class="search-modal-overlay" data-search-close></div>
+  <div class="search-wrapper">
+    <div class="search-wrapper-header">
+      <label for="search-modal-input"><span class="sr-only">Search</span>{% include icons/search.svg %}</label>
+      <input id="search-modal-input" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"
+        placeholder="Search projects and docs..." aria-label="Search projects and docs"
+        role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    </div>
+    <div class="search-wrapper-body">
+      <p class="search-result-empty" data-search-status>Type something to search...</p>
+      <div class="search-result" id="search-results" role="listbox" aria-label="Results"></div>
+    </div>
+    <div class="search-wrapper-footer">
+      <span><kbd><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3.204 11h9.592L8 5.519 3.204 11zm-.753-.659 4.796-5.48a1 1 0 0 1 1.506 0l4.796 5.48c.566.647.106 1.659-.753 1.659H3.204a1 1 0 0 1-.753-1.659z"/></svg></kbd><kbd><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3.204 5h9.592L8 10.481 3.204 5zm-.753.659 4.796 5.48a1 1 0 0 0 1.506 0l4.796-5.48c.566-.647.106-1.659-.753-1.659H3.204a1 1 0 0 0-.753 1.659z"/></svg></kbd> to navigate</span>
+      <span><kbd><svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5z"/></svg></kbd> to select</span>
+      <span class="search-result-info" data-search-count></span>
+      <span><button type="button" class="search-close" data-search-close><kbd>ESC</kbd> to close</button></span>
+    </div>
+  </div>
+</div>
+{%- comment %} The project cards, as plain text. Results link to /#<card id>. {% endcomment %}
+<script type="application/json" id="search-projects">[
+{%- for p in site.data.projects -%}
+{%- capture text -%}{{ p.description | markdownify | strip_html }} {{ p.summary }}{% for h in p.highlights %} {{ h.lead }} {{ h.rest }}{% endfor %}{%- endcapture -%}
+{"name":{{ p.name | jsonify }},"anchor":{{ p.name | slugify | jsonify }},"role":{{ p.role | jsonify }},"icon":{{ '/assets/img/' | append: p.icon | relative_url | jsonify }},"text":{{ text | normalize_whitespace | strip | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]</script>

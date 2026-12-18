@@ -22,6 +22,7 @@
     <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
     <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+    <link rel="search" type="application/opensearchdescription+xml" title="bluesabre.github.io" href="{{ '/opensearch.xml' | relative_url }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&family=Signika:wght@500;700&display=swap">
@@ -36,12 +37,14 @@
 
 <body>
     {% include header.html %}
+    {% include search-modal.html %}
 
     <main id="content">
         {{ content }}
     </main>
 
     {% include footer.html %}
+    <script src="{{ '/assets/js/search.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
 </body>
 
 </html>

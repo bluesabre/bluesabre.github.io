@@ -52,6 +52,13 @@ footer_nav:
 sub_sitemaps:
   - /gnome-2-hig-book/sitemap.xml
 
+# Pagefind search indexes of the project sites under this host. The search
+# modal (_includes/search-modal.html, assets/js/search.js) loads each one's
+# pagefind.js at run time, after the project cards, under a heading of `name`;
+# each site's own page takes ?s= for its full results.
+sub_search:
+  - { name: GNOME HIG Book, path: /gnome-2-hig-book/ }
+
 # _redirects/ holds one front-matter-only page per old path; Jekyll skips
 # underscore folders unless they're listed here.
 include: ['_redirects']
